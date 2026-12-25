@@ -79,3 +79,30 @@ jobs:
           fi
 
           gh release upload apk-terbaru /tmp/ai-saya.apk --clobber
+
+      - name: Perbarui link unduh
+        env:
+          GH_ACTOR: ${{ github.actor }}
+          GH_ACTOR_ID: ${{ github.actor_id }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -e
+          URL="https://github.com/${GH_REPO}/releases/download/apk-terbaru/ai-saya.apk"
+          mkdir -p unduh
+          printf '%s\n' \
+            '<!doctype html>' \
+            '<meta charset="utf-8">' \
+            '<meta name="viewport" content="width=device-width,initial-scale=1">' \
+            '<title>AI Saya</title>' \
+            '<body style="background:#140E14;text-align:center;font-family:sans-serif;padding-top:40vh">' \
+            "<a href=\"${URL}\" download style=\"background:#D6246E;color:#fff;padding:16px 32px;border-radius:30px;text-decoration:none\">Unduh AI Saya</a>" \
+            > unduh/index.html
+          git config user.name "$GH_ACTOR"
+          git config user.email "${GH_ACTOR_ID}+${GH_ACTOR}@users.noreply.github.com"
+          git add unduh/index.html
+          if git diff --cached --quiet; then
+            echo "Link unduh sudah terbaru."
+            exit 0
+          fi
+          git commit -m "Perbarui link unduh APK [skip ci]"
+          git push origin HEAD:main
