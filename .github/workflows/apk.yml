@@ -1,0 +1,81 @@
+
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'unduh/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk-main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+
+      - name: Siapkan file
+        run: |
+          [ -f .env ] || cp .env.example .env 2>/dev/null || touch .env
+          [ -f debug.keystore ] || keytool -genkeypair \
+            -keystore debug.keystore \
+            -storepass android \
+            -keypass android \
+            -alias androiddebugkey \
+            -keyalg RSA \
+            -validity 10000 \
+            -dname "CN=Debug"
+
+      - name: Build APK
+        run: |
+          rm -rf app/build/outputs/apk
+          if [ -f gradlew ]; then
+            chmod +x gradlew
+            ./gradlew assembleDebug
+          else
+            gradle assembleDebug
+          fi
+
+      - name: Simpan APK terbaru
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+
+          APK=$(find . -path '*outputs/apk*' -name '*.apk' | head -n 1)
+
+          if [ -z "$APK" ]; then
+            echo "APK tidak ditemukan!"
+            exit 1
+          fi
+
+          cp "$APK" /tmp/ai-saya.apk
+
+          if ! gh release view apk-terbaru >/dev/null 2>&1; then
+            gh release create apk-terbaru --target "$GITHUB_SHA" \
+              --title "APK terbaru" --notes "Build otomatis"
+          fi
+
+          gh release upload apk-terbaru /tmp/ai-saya.apk --clobber

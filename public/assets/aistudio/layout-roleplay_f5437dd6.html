@@ -1,0 +1,36 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Layout Roleplay</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#070307;color:#ffeaf4;font-family:system-ui,sans-serif;display:flex;justify-content:center}
+#app{width:100%;max-width:430px;height:100vh;height:100dvh;background:#12070f;display:flex;flex-direction:column;overflow:hidden}
+.scr{flex:1;display:flex;flex-direction:column;min-height:0}[hidden]{display:none!important}
+header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #ff4fa344}
+h1{font:700 18px Georgia,serif;flex:1}
+button,input{font:inherit;color:inherit;border:1px solid #ff4fa344;background:#0006;border-radius:12px;min-height:40px;padding:0 12px}
+.list{padding:16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.card{flex:none;height:200px;border-radius:20px;border:1px solid #ff4fa3;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;background:radial-gradient(circle at 75% 20%,#ff4fa366,transparent 60%),#220d1c}
+.card b{font:700 19px Georgia,serif}small{color:#c796af;display:block;line-height:1.5}
+.av{width:44px;height:44px;border-radius:50%;border:2px solid #ff4fa3;display:grid;place-items:center;background:#220d1c;font-weight:700}
+#log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;background:radial-gradient(circle at 50% 15%,#ff4fa355,transparent 55%),#160914}
+.m{max-width:84%;padding:10px 13px;border-radius:16px;line-height:1.5;font-size:14.5px;background:#220d1c;border:1px solid #ff4fa344}
+.u{align-self:flex-end;background:#ff4fa3;color:#1a0610}
+form{display:flex;gap:8px;padding:10px 12px}input{flex:1;min-width:0}
+</style></head><body><div id="app">
+<section class="scr" id="menu"><header><h1>Roleplay</h1><button aria-label="Pengaturan">⚙</button></header>
+<div class="list">
+<button class="card" data-m="Akademi"><b>Akademi</b><small>Kampus bernuansa dark academia.</small></button>
+<button class="card" data-m="Succubus"><b>Succubus</b><small>Pemanggilan lewat lingkaran sihir.</small></button>
+<button class="card" data-m="Putri Kerajaan"><b>Putri Kerajaan</b><small>Kisah di istana.</small></button>
+</div></section>
+<section class="scr" id="chat" hidden><header><button id="back" aria-label="Kembali">‹</button><div class="av">K</div><h1>Kafka<small id="mode"></small></h1><button id="reset">Reset</button></header>
+<div id="log"></div><form><input placeholder="Tulis pesan…"><button>➤</button></form></section>
+</div>
+<script>
+const $=s=>document.querySelector(s),log=$('#log');
+function add(t,c=''){const d=document.createElement('div');d.className='m '+c;d.textContent=t;log.append(d);log.scrollTop=1e9}
+function reset(){log.innerHTML='';add('Contoh pesan pembuka karakter.')}
+document.querySelectorAll('.card').forEach(b=>b.onclick=()=>{$('#mode').textContent=b.dataset.m;$('#menu').hidden=true;$('#chat').hidden=false;reset()});
+$('#back').onclick=()=>{$('#chat').hidden=true;$('#menu').hidden=false};
+$('#reset').onclick=reset;
+$('form').onsubmit=e=>{e.preventDefault();const i=$('input');if(!i.value.trim())return;add(i.value,'u');i.value='';add('Contoh balasan (layout saja).')};
+</script></body></html>

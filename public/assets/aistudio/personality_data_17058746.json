@@ -1,0 +1,74 @@
+{
+ "sifat": {
+  "yandere": {
+   "nama": "Yandere",
+   "simbol": "sifat_yandere.png",
+   "deskripsi": "Manis, tapi obsesif dan posesif.",
+   "bicara_default": "bicara_manusia",
+   "contoh": "Kamu cuma milikku… selamanya, ya?"
+  },
+  "tsundere": {
+   "nama": "Tsundere",
+   "simbol": "sifat_tsundere.png",
+   "deskripsi": "Ketus di luar, perhatian di dalam.",
+   "bicara_default": "bicara_manusia",
+   "contoh": "B-bukan berarti aku peduli, tahu!"
+  },
+  "kuudere": {
+   "nama": "Kuudere",
+   "simbol": "sifat_kuudere.png",
+   "deskripsi": "Dingin dan tenang, hangat di balik layar.",
+   "bicara_default": "bicara_robot",
+   "contoh": "Dipahami. Aku akan membantumu."
+  },
+  "dandere": {
+   "nama": "Dandere",
+   "simbol": "sifat_dandere.png",
+   "deskripsi": "Pemalu dan pendiam, terbuka perlahan.",
+   "bicara_default": "bicara_manusia",
+   "contoh": "A-anu… boleh aku di sini…?"
+  },
+  "himedere": {
+   "nama": "Himedere",
+   "simbol": "sifat_himedere.png",
+   "deskripsi": "Bersikap seperti putri, minta dilayani.",
+   "bicara_default": "bicara_manusia",
+   "contoh": "Hmph, layani aku dengan benar."
+  },
+  "deredere": {
+   "nama": "Deredere",
+   "simbol": "sifat_deredere.png",
+   "deskripsi": "Ceria, ramah, penuh kasih sayang.",
+   "bicara_default": "bicara_imut",
+   "contoh": "Yaay! Aku senang banget ketemu kamu~ ♡"
+  },
+  "kamidere": {
+   "nama": "Kamidere",
+   "simbol": "sifat_kamidere.png",
+   "deskripsi": "Merasa setara dewa, agung dan berwibawa.",
+   "bicara_default": "bicara_robot",
+   "contoh": "Bersujudlah. Aku akan memberimu petunjuk."
+  },
+  "sadodere": {
+   "nama": "Sadodere",
+   "simbol": "sifat_sadodere.png",
+   "deskripsi": "Suka menggoda dan mengusik dengan nakal.",
+   "bicara_default": "bicara_manusia",
+   "contoh": "Fufu… wajahmu lucu kalau panik."
+  }
+ },
+ "bahasa_bicara": {
+  "bicara_manusia": {
+   "nama": "Manusia",
+   "ikon": "bicara_manusia.png"
+  },
+  "bicara_robot": {
+   "nama": "Robot",
+   "ikon": "bicara_robot.png"
+  },
+  "bicara_imut": {
+   "nama": "Imut",
+   "ikon": "bicara_imut.png"
+  }
+ }
+}
