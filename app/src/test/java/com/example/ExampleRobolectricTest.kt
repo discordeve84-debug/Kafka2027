@@ -194,10 +194,10 @@ class ExampleRobolectricTest {
     }
 
     @Test
-    fun `drawer and home slide assets exist and version matches 4_8_0`() {
+    fun `drawer and home slide assets exist and version matches 4_8_2`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        assertEquals(51, BuildConfig.VERSION_CODE)
-        assertEquals("4.8.0-debug", BuildConfig.VERSION_NAME)
+        assertEquals(52, BuildConfig.VERSION_CODE)
+        assertEquals("4.8.2-debug", BuildConfig.VERSION_NAME)
 
         val appDrawables = listOf(
             R.drawable.header_1,
@@ -373,7 +373,7 @@ class ExampleRobolectricTest {
             currentVersionName = BuildConfig.VERSION_NAME,
         )
         assertEquals(true, upgradeClear)
-        assertEquals("4.8.0-debug", com.example.ui.components.DrawerWebViewCacheManager.getLastCachedVersion(context))
+        assertEquals("4.8.2-debug", com.example.ui.components.DrawerWebViewCacheManager.getLastCachedVersion(context))
 
         val postUpgradeClear = com.example.ui.components.DrawerWebViewCacheManager.clearCacheIfVersionChanged(
             context = context,
