@@ -48,6 +48,17 @@ object ThemeStorage {
     const val MODE_NOCTURNAL = "nocturnal"
     const val MODE_SEDUCTIVE = "seductive"
     const val MODE_SHADOW = "shadow"
+    const val MODE_BUNNYGIRL = "bunnygirl"
+    const val MODE_DARKDEVIL = "darkdevil"
+    const val MODE_DARKFANTASY = "darkfantasy"
+    const val MODE_DARKSORCERESS = "darksorceress"
+    const val MODE_GYARU = "gyaru"
+    const val MODE_HEAVENLYANGEL = "heavenlyangel"
+    const val MODE_MEDIEVALFANTASY = "medievalfantasy"
+    const val MODE_REMIELLEANGEL = "remielleangel"
+    const val MODE_ROYALQUEEN = "royalqueen"
+    const val MODE_TAMAMO = "tamamo"
+    const val MODE_YUKIONNA = "yukionna"
 
     internal const val LEGACY_PREFS_NAME = "ai_saya_theme_prefs"
     internal const val LEGACY_KEY_THEME = "app_theme_mode"
@@ -93,6 +104,17 @@ object ThemeStorage {
         MODE_NOCTURNAL, "nocturnal obsession", "nocturnal obssesion", "nocturnal_obsession" -> MODE_NOCTURNAL
         MODE_SEDUCTIVE -> MODE_SEDUCTIVE
         MODE_SHADOW, "shadow operative", "shadow_operative" -> MODE_SHADOW
+        MODE_BUNNYGIRL, "bunny girl", "bunny_girl" -> MODE_BUNNYGIRL
+        MODE_DARKDEVIL, "dark devil", "dark_devil" -> MODE_DARKDEVIL
+        MODE_DARKFANTASY, "dark fantasy", "dark_fantasy" -> MODE_DARKFANTASY
+        MODE_DARKSORCERESS, "dark sorceress", "dark_sorceress" -> MODE_DARKSORCERESS
+        MODE_GYARU -> MODE_GYARU
+        MODE_HEAVENLYANGEL, "heavenly angel", "heavenly_angel" -> MODE_HEAVENLYANGEL
+        MODE_MEDIEVALFANTASY, "medieval fantasy", "medieval_fantasy" -> MODE_MEDIEVALFANTASY
+        MODE_REMIELLEANGEL, "remielle angel", "remielle_angel" -> MODE_REMIELLEANGEL
+        MODE_ROYALQUEEN, "royal queen", "royal_queen" -> MODE_ROYALQUEEN
+        MODE_TAMAMO, "tamamo no mae", "tamamo_no_mae" -> MODE_TAMAMO
+        MODE_YUKIONNA, "yuki-onna", "yuki onna", "yuki_onna" -> MODE_YUKIONNA
         else -> MODE_NORMAL
     }
 
@@ -133,8 +155,23 @@ object ThemeStorage {
         val cardOk = runCatching {
             context.assets.open("menu/theme_cards/${mode.id}.jpg").use { it.read() >= 0 }
         }.getOrDefault(false)
-        return cardOk
+        if (cardOk) return true
+        return mode in EMBEDDED_ONLY_MODES
     }
+
+    private val EMBEDDED_ONLY_MODES = setOf(
+        AppThemeMode.BUNNYGIRL,
+        AppThemeMode.DARKDEVIL,
+        AppThemeMode.DARKFANTASY,
+        AppThemeMode.DARKSORCERESS,
+        AppThemeMode.GYARU,
+        AppThemeMode.HEAVENLYANGEL,
+        AppThemeMode.MEDIEVALFANTASY,
+        AppThemeMode.REMIELLEANGEL,
+        AppThemeMode.ROYALQUEEN,
+        AppThemeMode.TAMAMO,
+        AppThemeMode.YUKIONNA,
+    )
 
     fun setThemeCommitStrict(context: Context, rawMode: String?): Pair<String, Boolean> {
         val clean = normalizeMode(rawMode)
@@ -196,6 +233,17 @@ object ThemeStorage {
         AppThemeMode.NOCTURNAL -> com.example.R.drawable.latar_nocturnal
         AppThemeMode.SEDUCTIVE -> com.example.R.drawable.latar_seductive
         AppThemeMode.SHADOW -> com.example.R.drawable.latar_shadow
+        AppThemeMode.BUNNYGIRL -> com.example.R.drawable.latar_bunnygirl
+        AppThemeMode.DARKDEVIL -> com.example.R.drawable.latar_darkdevil
+        AppThemeMode.DARKFANTASY -> com.example.R.drawable.latar_darkfantasy
+        AppThemeMode.DARKSORCERESS -> com.example.R.drawable.latar_darksorceress
+        AppThemeMode.GYARU -> com.example.R.drawable.latar_gyaru
+        AppThemeMode.HEAVENLYANGEL -> com.example.R.drawable.latar_heavenlyangel
+        AppThemeMode.MEDIEVALFANTASY -> com.example.R.drawable.latar_medievalfantasy
+        AppThemeMode.REMIELLEANGEL -> com.example.R.drawable.latar_remielleangel
+        AppThemeMode.ROYALQUEEN -> com.example.R.drawable.latar_royalqueen
+        AppThemeMode.TAMAMO -> com.example.R.drawable.latar_tamamo
+        AppThemeMode.YUKIONNA -> com.example.R.drawable.latar_yukionna
         AppThemeMode.NORMAL -> defaultRes
     }
 
@@ -240,6 +288,17 @@ object ThemeStorage {
         AppThemeMode.NOCTURNAL -> com.example.R.drawable.latar_nocturnal
         AppThemeMode.SEDUCTIVE -> com.example.R.drawable.latar_seductive
         AppThemeMode.SHADOW -> com.example.R.drawable.latar_shadow
+        AppThemeMode.BUNNYGIRL -> com.example.R.drawable.latar_bunnygirl
+        AppThemeMode.DARKDEVIL -> com.example.R.drawable.latar_darkdevil
+        AppThemeMode.DARKFANTASY -> com.example.R.drawable.latar_darkfantasy
+        AppThemeMode.DARKSORCERESS -> com.example.R.drawable.latar_darksorceress
+        AppThemeMode.GYARU -> com.example.R.drawable.latar_gyaru
+        AppThemeMode.HEAVENLYANGEL -> com.example.R.drawable.latar_heavenlyangel
+        AppThemeMode.MEDIEVALFANTASY -> com.example.R.drawable.latar_medievalfantasy
+        AppThemeMode.REMIELLEANGEL -> com.example.R.drawable.latar_remielleangel
+        AppThemeMode.ROYALQUEEN -> com.example.R.drawable.latar_royalqueen
+        AppThemeMode.TAMAMO -> com.example.R.drawable.latar_tamamo
+        AppThemeMode.YUKIONNA -> com.example.R.drawable.latar_yukionna
         AppThemeMode.NORMAL -> null
     }
 }

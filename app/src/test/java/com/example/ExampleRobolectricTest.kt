@@ -194,10 +194,10 @@ class ExampleRobolectricTest {
     }
 
     @Test
-    fun `drawer and home slide assets exist and version matches 4_8_2`() {
+    fun `drawer and home slide assets exist and version matches 4_8_7`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        assertEquals(52, BuildConfig.VERSION_CODE)
-        assertEquals("4.8.2-debug", BuildConfig.VERSION_NAME)
+        assertEquals(53, BuildConfig.VERSION_CODE)
+        assertEquals("4.8.7-debug", BuildConfig.VERSION_NAME)
 
         val appDrawables = listOf(
             R.drawable.header_1,
@@ -373,7 +373,7 @@ class ExampleRobolectricTest {
             currentVersionName = BuildConfig.VERSION_NAME,
         )
         assertEquals(true, upgradeClear)
-        assertEquals("4.8.2-debug", com.example.ui.components.DrawerWebViewCacheManager.getLastCachedVersion(context))
+        assertEquals("4.8.7-debug", com.example.ui.components.DrawerWebViewCacheManager.getLastCachedVersion(context))
 
         val postUpgradeClear = com.example.ui.components.DrawerWebViewCacheManager.clearCacheIfVersionChanged(
             context = context,
@@ -711,7 +711,7 @@ class ExampleRobolectricTest {
             )
 
             val themeHtml = app.assets.open("menu/theme.html").bufferedReader().use { it.readText() }
-            assertEquals(true, themeHtml.contains("if(!quiet){try{if(window.Android&&Android.onThemeSelected)"))
+            assertEquals(true, themeHtml.contains("if(!quiet){") && themeHtml.contains("Android.setThemeAndExit(m)"))
         }
     }
 }

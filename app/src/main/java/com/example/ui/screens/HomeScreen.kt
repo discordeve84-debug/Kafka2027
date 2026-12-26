@@ -125,6 +125,17 @@ object HomeImagePreloader {
             R.drawable.latar_nocturnal to Size(540, 960),
             R.drawable.latar_seductive to Size(540, 960),
             R.drawable.latar_shadow to Size(540, 960),
+            R.drawable.latar_bunnygirl to Size(540, 960),
+            R.drawable.latar_darkdevil to Size(540, 960),
+            R.drawable.latar_darkfantasy to Size(540, 960),
+            R.drawable.latar_darksorceress to Size(540, 960),
+            R.drawable.latar_gyaru to Size(540, 960),
+            R.drawable.latar_heavenlyangel to Size(540, 960),
+            R.drawable.latar_medievalfantasy to Size(540, 960),
+            R.drawable.latar_remielleangel to Size(540, 960),
+            R.drawable.latar_royalqueen to Size(540, 960),
+            R.drawable.latar_tamamo to Size(540, 960),
+            R.drawable.latar_yukionna to Size(540, 960),
         )
         targets.forEach { (resId, targetSize) ->
             loader.enqueue(

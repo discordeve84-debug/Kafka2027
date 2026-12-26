@@ -215,6 +215,31 @@ class MenuAndroidJsBridge(
         mainHandler.post { onOpenHoroscopeSettings() }
     }
 
+    @JavascriptInterface
+    fun getBridgeToken(): String {
+        val act = hostActivityProvider() as? androidx.activity.ComponentActivity
+            ?: webViewProvider()?.context?.findActivity() as? androidx.activity.ComponentActivity
+        val ctx = act ?: webViewProvider()?.context ?: return "Kafka"
+        return com.example.TermuxBridge.getToken(ctx)
+    }
+
+    @JavascriptInterface
+    fun changeBridgeToken(t: String?) {
+        val token = t.orEmpty()
+        val act = hostActivityProvider() as? androidx.activity.ComponentActivity
+            ?: webViewProvider()?.context?.findActivity() as? androidx.activity.ComponentActivity
+            ?: return
+        act.runOnUiThread { com.example.TermuxBridge.requestToken(act, token) }
+    }
+
+    @JavascriptInterface
+    fun openTermux() {
+        val act = hostActivityProvider() as? androidx.activity.ComponentActivity
+            ?: webViewProvider()?.context?.findActivity() as? androidx.activity.ComponentActivity
+            ?: return
+        act.runOnUiThread { com.example.TermuxBridge.openTermux(act) }
+    }
+
     @SuppressLint("MissingPermission")
     @JavascriptInterface
     fun cekLokasi() {

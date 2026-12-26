@@ -184,7 +184,7 @@ fun SettingsScreen(
         BuildConfig.VERSION_NAME.takeIf { it.isNotBlank() } ?: runCatching {
             @Suppress("DEPRECATION")
             context.packageManager.getPackageInfo(context.packageName, 0).versionName
-        }.getOrNull().orEmpty().ifBlank { "4.8.2" }
+        }.getOrNull().orEmpty().ifBlank { "4.8.7" }
     }
 
     val locationPermissionLauncher = rememberLauncherForActivityResult(
@@ -443,6 +443,10 @@ fun SettingsScreen(
                         modifier = Modifier.width(86.dp),
                     )
                 }
+
+                // Token koneksi bridge (TermuxBridge)
+                Spacer(modifier = Modifier.height(18.dp))
+                SettingsBridgeTokenCard()
 
                 // 4. Kartu saklar "Matikan 9Router saat keluar" (jarak atas 18dp)
                 Spacer(modifier = Modifier.height(18.dp))
@@ -833,6 +837,99 @@ private fun SettingsRoundedInput(
         if (trailingContent != null) {
             Spacer(modifier = Modifier.width(4.dp))
             trailingContent()
+        }
+    }
+}
+
+@Composable
+private fun SettingsBridgeTokenCard() {
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var tokenInput by remember { mutableStateOf(com.example.TermuxBridge.getToken(context)) }
+    val tokenRegex = remember { Regex("^[A-Za-z0-9._-]{4,64}$") }
+
+    DisposableEffect(lifecycleOwner, context) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                tokenInput = com.example.TermuxBridge.getToken(context)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    SettingsGlassCard(modifier = Modifier.testTag("settings_bridge_token_card")) {
+        Text(
+            text = "Token koneksi bridge",
+            fontFamily = DmSansFontFamily,
+            fontWeight = FontWeight.Medium,
+            fontSize = 15.sp,
+            color = SettingsPalette.TextPrimary,
+        )
+        Spacer(modifier = Modifier.height(10.dp))
+        SettingsRoundedInput(
+            value = tokenInput,
+            onValueChange = { next -> if (next.length <= 64) tokenInput = next },
+            placeholder = "Kafka",
+            testTag = "settings_bridge_token_input",
+        )
+        Spacer(modifier = Modifier.height(10.dp))
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            SettingsDarkPillButton(
+                text = "Ganti token",
+                onClick = {
+                    val trimmed = tokenInput.trim()
+                    if (!tokenRegex.matches(trimmed)) {
+                        android.widget.Toast.makeText(
+                            context,
+                            "Token 4-64 karakter: huruf, angka, titik, _ atau -",
+                            android.widget.Toast.LENGTH_LONG,
+                        ).show()
+                        return@SettingsDarkPillButton
+                    }
+                    val act = context as? androidx.activity.ComponentActivity
+                    if (act != null) {
+                        com.example.TermuxBridge.requestToken(act, trimmed)
+                    } else {
+                        android.widget.Toast.makeText(
+                            context,
+                            "Gagal membuka Termux, cek izin aplikasi",
+                            android.widget.Toast.LENGTH_LONG,
+                        ).show()
+                    }
+                },
+                testTag = "settings_bridge_token_save_button",
+                modifier = Modifier.weight(1f),
+            )
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = Color(0xE0160914),
+                border = BorderStroke(1.dp, Color(0xFF9C3A72)),
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .clickable {
+                        val act = context as? androidx.activity.ComponentActivity
+                        if (act != null) {
+                            com.example.TermuxBridge.openTermux(act)
+                        }
+                    }
+                    .testTag("settings_bridge_open_termux_button"),
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Text(
+                        text = ">_",
+                        fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 17.sp,
+                        color = Color.White,
+                    )
+                }
+            }
         }
     }
 }

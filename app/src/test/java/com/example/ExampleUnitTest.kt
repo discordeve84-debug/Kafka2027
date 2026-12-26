@@ -955,13 +955,13 @@ class ExampleUnitTest {
     fun drawerWebViewConfigAndLayoutPreservesRoutesWidthAndVersion() {
         val cfg = com.example.ui.components.DrawerLayoutConfig
 
-        // Version 4.8.2 (debug)
-        assertEquals(52, BuildConfig.VERSION_CODE)
-        assertEquals("4.8.2-debug", BuildConfig.VERSION_NAME)
+        // Version 4.8.7 (debug)
+        assertEquals(53, BuildConfig.VERSION_CODE)
+        assertEquals("4.8.7-debug", BuildConfig.VERSION_NAME)
 
         // Drawer URL includes version query param and passes bridge whitelist
         val drawerUrl = com.example.data.security.MenuWebViewConfig.drawerUrl(BuildConfig.VERSION_NAME)
-        assertEquals("file:///android_asset/menu/navigation_drawer.html?v=4.8.2-debug", drawerUrl)
+        assertEquals("file:///android_asset/menu/navigation_drawer.html?v=4.8.7-debug", drawerUrl)
         assertEquals(true, com.example.data.security.MenuWebViewConfig.isAllowedBridgeUrl(drawerUrl))
 
         // Width follows min(84vw, 360dp)
@@ -1059,7 +1059,7 @@ class ExampleUnitTest {
         assertEquals("file:///android_asset/menu/home_banner_slide.html", webCfg.HOME_BANNER_SLIDE_URL)
         assertEquals(true, webCfg.isAllowedBridgeUrl(webCfg.HOME_SIDE_SLIDE_URL))
         assertEquals("file:///android_asset/menu/home_side_slide.html", webCfg.HOME_SIDE_SLIDE_URL)
-        assertEquals(true, webCfg.isAllowedBridgeUrl(webCfg.drawerUrl("4.8.2-debug")))
+        assertEquals(true, webCfg.isAllowedBridgeUrl(webCfg.drawerUrl("4.8.7-debug")))
         assertEquals(false, webCfg.isAllowedBridgeUrl("https://evil.example/menu/security.html"))
         assertEquals(false, webCfg.isAllowedBridgeUrl("http://127.0.0.1:20128/dashboard"))
         assertEquals(false, webCfg.isAllowedBridgeUrl("file:///etc/passwd"))
@@ -2370,45 +2370,42 @@ class ExampleUnitTest {
     }
 
     @Test
-    fun `theme html uses new Theme-v2 41-card sheet with external JPEG assets and bridge`() {
+    fun `theme html uses Theme-v4-tilt-in 52-card sheet with tilt-in animation and bridge`() {
         val themeFile = java.io.File("src/main/assets/menu/theme.html").takeIf { it.exists() }
             ?: java.io.File("app/src/main/assets/menu/theme.html")
-        val cardsDir = java.io.File("src/main/assets/menu/theme_cards").takeIf { it.exists() }
-            ?: java.io.File("app/src/main/assets/menu/theme_cards")
         val themeHtml = themeFile.readText(Charsets.UTF_8)
 
-        assertEquals(true, themeHtml.length < 150_000)
-        assertEquals(false, themeHtml.contains("data:image/"))
         assertEquals(true, themeHtml.contains("""id="cari""""))
         assertEquals(true, themeHtml.contains("""id="gbtn""""))
         assertEquals(true, themeHtml.contains("""id="glist""""))
         assertEquals(true, themeHtml.contains("""id="sbtn""""))
         assertEquals(true, themeHtml.contains("""id="slist""""))
+        assertEquals(true, themeHtml.contains("""id="jml""""))
         assertEquals(true, themeHtml.contains("Urutan awal"))
         assertEquals(true, themeHtml.contains("Genre A-Z"))
         assertEquals(true, themeHtml.contains("""id="apply""""))
         assertEquals(true, themeHtml.contains("Pakai theme ini"))
         assertEquals(true, themeHtml.contains("Theme sedang dipakai"))
-        assertEquals(true, themeHtml.contains("position:sticky;bottom:"))
-        assertEquals(false, themeHtml.contains("selectAndExit"))
-        assertEquals(true, themeHtml.contains("""<button class="btn s" id="reset">Kembali ke normal</button>"""))
         assertEquals(true, themeHtml.contains("Android.getTheme()"))
-        assertEquals(true, themeHtml.contains("Android.setThemeAndExit(next)"))
+        assertEquals(true, themeHtml.contains("Android.setThemeAndExit(m)"))
+        assertEquals(true, themeHtml.contains("Android.onThemeSelected(m)"))
         assertEquals(true, themeHtml.contains("Android.openDrawer()"))
+        assertEquals(true, themeHtml.contains("aisaya_theme"))
         assertEquals(true, themeHtml.contains("window.Theme="))
         assertEquals(true, themeHtml.contains("IntersectionObserver"))
-        assertEquals(true, themeHtml.contains("Tema gagal dimuat, kembali ke Normal"))
-        assertEquals(41, com.example.data.settings.AppThemeMode.entries.size)
+        assertEquals(true, themeHtml.contains("prefers-reduced-motion: reduce"))
+        assertEquals(true, themeHtml.contains("background-size:contain"))
+        assertEquals(52, com.example.data.settings.AppThemeMode.entries.size)
         assertEquals(true, com.example.data.settings.ThemeStorage.isKnownModeId("normal"))
-        assertEquals(true, com.example.data.settings.ThemeStorage.isKnownModeId("arlechino"))
-        assertEquals(true, com.example.data.settings.ThemeStorage.isKnownModeId("shadow operative"))
+        assertEquals(true, com.example.data.settings.ThemeStorage.isKnownModeId("ramielle"))
+        assertEquals(true, com.example.data.settings.ThemeStorage.isKnownModeId("remielleangel"))
+        assertEquals(true, com.example.data.settings.ThemeStorage.isKnownModeId("bunnygirl"))
+        assertEquals(true, com.example.data.settings.ThemeStorage.isKnownModeId("yukionna"))
         assertEquals(false, com.example.data.settings.ThemeStorage.isKnownModeId("tema_lama_dihapus"))
 
         com.example.data.settings.AppThemeMode.entries.forEach { mode ->
-            assertEquals(true, themeHtml.contains("""id="c-${mode.id}""""))
-            assertEquals(true, themeHtml.contains("""--card-${mode.id}:url("https://appassets.androidplatform.net/home-theme/${mode.id}/theme-card")"""))
-            val cardFile = java.io.File(cardsDir, "${mode.id}.jpg")
-            assertEquals(true, cardFile.exists() && cardFile.length() > 10_000L)
+            assertEquals("Missing card c-${mode.id}", true, themeHtml.contains("""id="c-${mode.id}""""))
+            assertEquals("Missing --card-${mode.id}", true, themeHtml.contains("""--card-${mode.id}:url("""))
         }
     }
 

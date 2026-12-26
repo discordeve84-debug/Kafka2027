@@ -95,6 +95,17 @@ enum class AppThemeMode(val id: String, val label: String) {
     NOCTURNAL("nocturnal", "Nocturnal"),
     SEDUCTIVE("seductive", "Seductive"),
     SHADOW("shadow", "Shadow Operative"),
+    BUNNYGIRL("bunnygirl", "Bunny Girl"),
+    DARKDEVIL("darkdevil", "Dark Devil"),
+    DARKFANTASY("darkfantasy", "Dark Fantasy"),
+    DARKSORCERESS("darksorceress", "Dark Sorceress"),
+    GYARU("gyaru", "Gyaru"),
+    HEAVENLYANGEL("heavenlyangel", "Heavenly Angel"),
+    MEDIEVALFANTASY("medievalfantasy", "Medieval Fantasy"),
+    REMIELLEANGEL("remielleangel", "Remielle Angel"),
+    ROYALQUEEN("royalqueen", "Royal Queen"),
+    TAMAMO("tamamo", "Tamamo no Mae"),
+    YUKIONNA("yukionna", "Yuki-onna"),
     ;
 
     companion object {
@@ -139,6 +150,17 @@ enum class AppThemeMode(val id: String, val label: String) {
             "nocturnal", "nocturnal obsession", "nocturnal obssesion", "nocturnal_obsession" -> NOCTURNAL
             "seductive" -> SEDUCTIVE
             "shadow", "shadow operative", "shadow_operative" -> SHADOW
+            "bunnygirl", "bunny girl", "bunny_girl" -> BUNNYGIRL
+            "darkdevil", "dark devil", "dark_devil" -> DARKDEVIL
+            "darkfantasy", "dark fantasy", "dark_fantasy" -> DARKFANTASY
+            "darksorceress", "dark sorceress", "dark_sorceress" -> DARKSORCERESS
+            "gyaru" -> GYARU
+            "heavenlyangel", "heavenly angel", "heavenly_angel" -> HEAVENLYANGEL
+            "medievalfantasy", "medieval fantasy", "medieval_fantasy" -> MEDIEVALFANTASY
+            "remielleangel", "remielle angel", "remielle_angel" -> REMIELLEANGEL
+            "royalqueen", "royal queen", "royal_queen" -> ROYALQUEEN
+            "tamamo", "tamamo no mae", "tamamo_no_mae" -> TAMAMO
+            "yukionna", "yuki-onna", "yuki onna", "yuki_onna" -> YUKIONNA
             else -> NORMAL
         }
     }

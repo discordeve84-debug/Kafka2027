@@ -336,6 +336,63 @@ object MenuWebViewConfig {
                 "menu/${stem}_shadow.$ext",
                 "menu/$cleanName",
             )
+            com.example.data.settings.AppThemeMode.BUNNYGIRL -> listOf(
+                "Bunny Girl/$cleanName",
+                "menu/${stem}_bunnygirl.$ext",
+                "menu/$cleanName",
+            )
+            com.example.data.settings.AppThemeMode.DARKDEVIL -> listOf(
+                "Dark Devil/$cleanName",
+                "menu/${stem}_darkdevil.$ext",
+                "menu/$cleanName",
+            )
+            com.example.data.settings.AppThemeMode.DARKFANTASY -> listOf(
+                "Dark Fantasy/$cleanName",
+                "menu/${stem}_darkfantasy.$ext",
+                "menu/$cleanName",
+            )
+            com.example.data.settings.AppThemeMode.DARKSORCERESS -> listOf(
+                "Dark Sorceress/$cleanName",
+                "menu/${stem}_darksorceress.$ext",
+                "menu/$cleanName",
+            )
+            com.example.data.settings.AppThemeMode.GYARU -> listOf(
+                "Gyaru/$cleanName",
+                "menu/${stem}_gyaru.$ext",
+                "menu/$cleanName",
+            )
+            com.example.data.settings.AppThemeMode.HEAVENLYANGEL -> listOf(
+                "Heavenly Angel/$cleanName",
+                "menu/${stem}_heavenlyangel.$ext",
+                "menu/$cleanName",
+            )
+            com.example.data.settings.AppThemeMode.MEDIEVALFANTASY -> listOf(
+                "Medieval Fantasy/$cleanName",
+                "menu/${stem}_medievalfantasy.$ext",
+                "menu/$cleanName",
+            )
+            com.example.data.settings.AppThemeMode.REMIELLEANGEL -> listOf(
+                "Remielle Angel/$cleanName",
+                "menu/${stem}_remielleangel.$ext",
+                "menu/$cleanName",
+            )
+            com.example.data.settings.AppThemeMode.ROYALQUEEN -> listOf(
+                "Royal Queen/$cleanName",
+                "menu/${stem}_royalqueen.$ext",
+                "menu/$cleanName",
+            )
+            com.example.data.settings.AppThemeMode.TAMAMO -> listOf(
+                "Tamamo no Mae/$cleanName",
+                "Tamamo/$cleanName",
+                "menu/${stem}_tamamo.$ext",
+                "menu/$cleanName",
+            )
+            com.example.data.settings.AppThemeMode.YUKIONNA -> listOf(
+                "Yuki-onna/$cleanName",
+                "Yukionna/$cleanName",
+                "menu/${stem}_yukionna.$ext",
+                "menu/$cleanName",
+            )
             com.example.data.settings.AppThemeMode.NORMAL -> listOf(
                 "Normal/$cleanName",
                 "Normal/Menu/$cleanName",

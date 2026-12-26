@@ -156,7 +156,7 @@ class CustomThemeStoreTest {
     }
 
     @Test
-    fun `navigation drawer html places themebuild entry right after theme`() {
+    fun `navigation drawer html removes themebuild entry and keeps theme`() {
         val candidates = listOf(
             File("src/main/assets/menu/navigation_drawer.html"),
             File("app/src/main/assets/menu/navigation_drawer.html"),
@@ -164,12 +164,11 @@ class CustomThemeStoreTest {
         val drawerFile = candidates.firstOrNull { it.isFile }
         assertNotNull("navigation_drawer.html not found", drawerFile)
         val html = drawerFile!!.readText(Charsets.UTF_8)
-        val themeIdx = html.indexOf("id:'theme'")
-        val buildIdx = html.indexOf("id:'themebuild'")
-        assertTrue("Missing id:'theme' entry", themeIdx >= 0)
-        assertTrue("Missing id:'themebuild' entry", buildIdx > themeIdx)
-        assertTrue(html.contains("label:'Theme Build'"))
-        assertTrue(html.contains("target:'theme_build.html'"))
+        assertTrue("Missing id:'theme' entry", html.contains("id:'theme'"))
+        assertFalse("themebuild entry must be removed", html.contains("themebuild", ignoreCase = true))
+        assertFalse("Theme Build label must be removed", html.contains("Theme Build", ignoreCase = true))
+        assertFalse("theme_build.html target must be removed", html.contains("theme_build.html", ignoreCase = true))
+        assertTrue("folder icon must be kept for other menus", html.contains("icon:'folder'"))
         assertFalse("Old minimal theme popup must not overwrite v2 drawer", html.contains("function showThemes()"))
     }
 
@@ -206,7 +205,7 @@ class CustomThemeStoreTest {
     }
 
     @Test
-    fun `theme html supports custom Theme Build cards with real genre and no Kustom`() {
+    fun `theme html uses 52 real themes with no Kustom genre`() {
         val candidates = listOf(
             File("src/main/assets/menu/theme.html"),
             File("app/src/main/assets/menu/theme.html"),
@@ -214,12 +213,10 @@ class CustomThemeStoreTest {
         val themeFile = candidates.firstOrNull { it.isFile }
         assertNotNull("theme.html not found", themeFile)
         val html = themeFile!!.readText(Charsets.UTF_8)
-        assertTrue(html.contains("setCustomThemes"))
-        assertTrue(html.contains("Android.getCustomThemesJson"))
-        assertTrue(html.contains("Android.getActiveCustomThemeSlug"))
-        assertTrue(html.contains("Mode tema "))
-        assertTrue(html.contains("item.genre"))
-        assertTrue(html.contains("window.__GENRE_SVG"))
+        assertTrue(html.contains("Android.setThemeAndExit(m)"))
+        assertTrue(html.contains("Android.onThemeSelected(m)"))
+        assertTrue(html.contains("Android.openDrawer()"))
+        assertTrue(html.contains("""id="jml""""))
         assertFalse("theme.html must not contain Kustom genre", html.contains("\"Kustom\""))
         assertFalse("theme.html must not contain data-g Kustom", html.contains("'Kustom'"))
     }
