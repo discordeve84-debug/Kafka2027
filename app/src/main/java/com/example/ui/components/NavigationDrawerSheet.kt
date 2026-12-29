@@ -524,6 +524,8 @@ class DrawerWebViewController {
 
         val wv = WebView(context).apply {
             setBackgroundColor(AndroidColor.parseColor("#12060F"))
+            setLayerType(View.LAYER_TYPE_HARDWARE, null)
+            clipToOutline = true
             isVerticalScrollBarEnabled = false
             isHorizontalScrollBarEnabled = false
             isNestedScrollingEnabled = false

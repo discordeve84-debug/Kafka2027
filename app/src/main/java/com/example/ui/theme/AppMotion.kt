@@ -96,5 +96,21 @@ object AppMotion {
             scaleOut(targetScale = 0.985f, animationSpec = scaleSpec) +
             slideOutHorizontally(animationSpec = offsetSpec) { fullWidth -> (fullWidth * 0.04f).toInt() }
     }
+
+    fun cardRevealEnter(context: Context): EnterTransition {
+        val ms = durationMs(context, STANDARD_DURATION_MS)
+        if (ms == 0) return EnterTransition.None
+        val floatSpec: TweenSpec<Float> = tween(durationMillis = ms, easing = StandardEasing)
+        val scaleSpec: TweenSpec<Float> = tween(durationMillis = ms, easing = StandardEasing)
+        return fadeIn(animationSpec = floatSpec) + scaleIn(initialScale = 0.968f, animationSpec = scaleSpec)
+    }
+
+    fun cardRevealExit(context: Context): ExitTransition {
+        val ms = durationMs(context, FAST_EXIT_DURATION_MS)
+        if (ms == 0) return ExitTransition.None
+        val floatSpec: TweenSpec<Float> = tween(durationMillis = ms, easing = StandardEasing)
+        val scaleSpec: TweenSpec<Float> = tween(durationMillis = ms, easing = StandardEasing)
+        return fadeOut(animationSpec = floatSpec) + scaleOut(targetScale = 0.978f, animationSpec = scaleSpec)
+    }
 }
 

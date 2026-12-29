@@ -78,6 +78,7 @@ import com.example.ui.components.LoveMenuButton
 import com.example.ui.theme.GlassCard
 import com.example.ui.theme.GlassTokens
 import com.example.ui.theme.LocalAppPalette
+import com.example.ui.theme.glassEntrance
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -272,7 +273,9 @@ fun ThemeBuildScreen(
                     GlassCard(
                         strong = true,
                         emphasized = true,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .glassEntrance(index = 0),
                     ) {
                         Column(
                             modifier = Modifier.padding(16.dp),

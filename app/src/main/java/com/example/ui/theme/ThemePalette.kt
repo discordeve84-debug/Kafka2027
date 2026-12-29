@@ -44,19 +44,19 @@ private fun palette(
     textMuted: Long = 0xFFD4C2CE,
 ): ThemeColorPalette = ThemeColorPalette(
     dominantBg = Color(bg),
-    secondaryGlass = Color(glass),
-    secondaryGlassStrong = Color((glass and 0x00FFFFFFL) or 0xCC000000L),
+    secondaryGlass = Color((glass and 0x00FFFFFFL) or 0x54000000L),
+    secondaryGlassStrong = Color((glass and 0x00FFFFFFL) or 0x8C000000L),
     accent = Color(accent),
     accentBright = Color(accentBright),
     accentDeep = Color(accentDeep),
     accentText = Color(accentText),
     bannerBg = Color(banner),
     border = Color(border),
-    glassBorder = Color(0x2EFFFFFF),
+    glassBorder = Color(0x47FFFFFF),
     textPrimary = Color(textPrimary),
     textMuted = Color(textMuted),
-    inputBg = Color((bg and 0x00FFFFFFL) or 0xB8000000L),
-    chipBg = Color((banner and 0x00FFFFFFL) or 0x99000000L),
+    inputBg = Color((bg and 0x00FFFFFFL) or 0x66000000L),
+    chipBg = Color((banner and 0x00FFFFFFL) or 0x59000000L),
 )
 
 val DefaultThemePalette = palette(

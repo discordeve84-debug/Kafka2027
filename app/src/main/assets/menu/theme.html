@@ -557,4 +557,43 @@ document.addEventListener('click',function(e){if(!e.target.closest('.gbox'))buka
 button{touch-action:manipulation}
 .glist{overscroll-behavior:contain}
 @media (prefers-reduced-transparency:reduce){.top,.card,.cari,.gbtn,.glist,.btn.s,.toast{background:#22101c;-webkit-backdrop-filter:none;backdrop-filter:none}}
-</style><style id="kaca">:root{--g:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));--e:rgba(255,255,255,.28);--s:inset 0 1px 0 rgba(255,255,255,.3),0 8px 24px rgba(0,0,0,.22);--b:blur(14px) saturate(160%)}.card,.cari,.gbtn,.btn.s{background:var(--g),rgba(30,8,24,0.26)!important;border-color:var(--e)!important;box-shadow:var(--s)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.top,.glist,.toast{background:var(--g),rgba(30,8,24,0.52)!important;border-color:var(--e)!important;box-shadow:var(--s)!important;-webkit-backdrop-filter:var(--b)!important;backdrop-filter:var(--b)!important}#bg::after{background:linear-gradient(180deg,rgba(18,6,15,.28),rgba(18,6,15,.60))!important}.card.sel{border-color:#ff8cc6!important;box-shadow:0 0 0 1px #ff8cc6,0 0 22px rgba(255,60,170,.5)!important}.card b,.card small,.intro,.foot{text-shadow:0 1px 4px #000}@media (prefers-reduced-transparency:reduce){.top,.card,.cari,.gbtn,.glist,.toast{background:#22101c!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}</style><style id="v6-fixed-bar">.app{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 150px)!important}.bbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:400px;z-index:40;background:#12060f;border-top:1px solid rgba(255,255,255,.18);padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;flex-direction:column;gap:8px;box-shadow:0 -8px 24px rgba(0,0,0,.55)}.bbar .btn{margin:0!important;width:100%!important}.bbar .btn.s{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.02)),#2A1121!important;border-color:rgba(255,255,255,.28)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.24)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.bbar .btn.p:disabled{opacity:.45;cursor:default}.glist{z-index:35!important}.toast{bottom:calc(env(safe-area-inset-bottom,0px) + 148px)!important;z-index:60!important}.app.tl .bbar{display:none!important}</style></body></html>
+</style><style id="kaca">:root{--g:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));--e:rgba(255,255,255,.28);--s:inset 0 1px 0 rgba(255,255,255,.3),0 8px 24px rgba(0,0,0,.22);--b:blur(14px) saturate(160%)}.card,.cari,.gbtn,.btn.s{background:var(--g),rgba(30,8,24,0.26)!important;border-color:var(--e)!important;box-shadow:var(--s)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.top,.glist,.toast{background:var(--g),rgba(30,8,24,0.52)!important;border-color:var(--e)!important;box-shadow:var(--s)!important;-webkit-backdrop-filter:var(--b)!important;backdrop-filter:var(--b)!important}#bg::after{background:linear-gradient(180deg,rgba(18,6,15,.28),rgba(18,6,15,.60))!important}.card.sel{border-color:#ff8cc6!important;box-shadow:0 0 0 1px #ff8cc6,0 0 22px rgba(255,60,170,.5)!important}.card b,.card small,.intro,.foot{text-shadow:0 1px 4px #000}@media (prefers-reduced-transparency:reduce){.top,.card,.cari,.gbtn,.glist,.toast{background:#22101c!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}</style><style id="v6-fixed-bar">.app{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 150px)!important}.bbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:400px;z-index:40;background:#12060f;border-top:1px solid rgba(255,255,255,.18);padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;flex-direction:column;gap:8px;box-shadow:0 -8px 24px rgba(0,0,0,.55)}.bbar .btn{margin:0!important;width:100%!important}.bbar .btn.s{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.02)),#2A1121!important;border-color:rgba(255,255,255,.28)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.24)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.bbar .btn.p:disabled{opacity:.45;cursor:default}.glist{z-index:35!important}.toast{bottom:calc(env(safe-area-inset-bottom,0px) + 148px)!important;z-index:60!important}.app.tl .bbar{display:none!important}</style><style id="glass-redesign-v2">
+:root{
+  --gl-bg:linear-gradient(135deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.03) 55%,rgba(255,255,255,.08) 100%),rgba(24,8,22,.26);
+  --gl-bg-strong:linear-gradient(135deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 100%),rgba(22,7,20,.48);
+  --gl-border:rgba(255,255,255,.26);
+  --gl-rim:inset 0 1px 0 rgba(255,255,255,.30),0 10px 26px rgba(0,0,0,.20);
+  --gl-ease:cubic-bezier(.22,1,.36,1);
+}
+.card,.cari,.gbtn,.filters .jml,.intro{
+  background:var(--gl-bg)!important;
+  border:1px solid var(--gl-border)!important;
+  box-shadow:var(--gl-rim)!important;
+  transition:transform .2s var(--gl-ease),border-color .22s var(--gl-ease),opacity .22s var(--gl-ease)!important;
+}
+.card.sel,.card.on,.card.active{
+  border-color:rgba(255,155,214,.85)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 0 0 1px rgba(255,95,184,.5),0 12px 28px rgba(255,95,184,.22)!important;
+}
+.top,.glist,.toast{
+  background:var(--gl-bg-strong)!important;
+  border-color:var(--gl-border)!important;
+  box-shadow:var(--gl-rim)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(165%)!important;
+  backdrop-filter:blur(16px) saturate(165%)!important;
+}
+.card:active,.gbtn:active,.btn:active,.m:active{transform:scale(.972)!important}
+@keyframes glassFadeRise{
+  from{opacity:0;transform:translate3d(0,12px,0) scale(.978)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+.cari,.filters,.intro{animation:glassFadeRise .4s var(--gl-ease) both}
+.filters{animation-delay:45ms}
+.intro{animation-delay:80ms}
+/* Preserve solid bottom bar for crisp readability on Pakai theme ini */
+.bbar{background:rgba(18,6,15,.96)!important;border-top:1px solid rgba(255,255,255,.22)!important}
+@media (prefers-reduced-motion:reduce){
+  .cari,.filters,.intro,.card.ti{animation:none!important}
+  .card,.gbtn,.btn,.m,.cari{transition:none!important}
+}
+</style></body></html>

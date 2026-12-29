@@ -146,7 +146,66 @@ body{font-variant-numeric:tabular-nums}
 .tool-chip,.hist,.status,.eye,.ib,.burger{min-height:44px;min-width:44px}
 small,.tg,.tag{font-size:11.5px!important}
 .greet{left:0;right:0!important;top:0!important;padding:8px 11px 18px;background:linear-gradient(rgba(18,6,15,.75),transparent)}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}</style><style id="kaca">:root{--g:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));--e:rgba(255,255,255,.28);--s:inset 0 1px 0 rgba(255,255,255,.3),0 8px 24px rgba(0,0,0,.22);--b:blur(14px) saturate(160%)}.card:not(.active):not(.on):not(.sel),.item:not(.active):not(.on),.token,.recent,.cur,.horo,.input-shell,.msg,.tile,.sum>div,.chip:not(.active):not(.on),.pill:not(.active):not(.on),.inp,.io{background:var(--g),rgba(30,8,24,0.16)!important;border-color:var(--e)!important;box-shadow:var(--s)!important;-webkit-backdrop-filter:var(--b)!important;backdrop-filter:var(--b)!important;}@media (prefers-reduced-transparency:reduce){.card,.item,.token,.recent,.cur,.horo,.msg,.tile{background:#22101c!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}</style></body><style id="ringan">*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}</style><style id="kaca">:root{--g:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));--e:rgba(255,255,255,.28);--s:inset 0 1px 0 rgba(255,255,255,.3),0 8px 24px rgba(0,0,0,.22);--b:blur(14px) saturate(160%)}.card:not(.active):not(.on):not(.sel),.item:not(.active):not(.on),.token,.recent,.cur,.horo,.input-shell,.msg,.tile,.sum>div,.chip:not(.active):not(.on),.pill:not(.active):not(.on),.inp,.io{background:var(--g),rgba(30,8,24,0.16)!important;border-color:var(--e)!important;box-shadow:var(--s)!important;-webkit-backdrop-filter:var(--b)!important;backdrop-filter:var(--b)!important;}@media (prefers-reduced-transparency:reduce){.card,.item,.token,.recent,.cur,.horo,.msg,.tile{background:#22101c!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}</style><style id="glass-redesign-v2">
+:root{
+  --gl-bg:linear-gradient(135deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.03) 52%,rgba(255,255,255,.08) 100%),rgba(24,8,22,.28);
+  --gl-bg-strong:linear-gradient(135deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 100%),rgba(22,7,20,.44);
+  --gl-border:rgba(255,255,255,.26);
+  --gl-rim:inset 0 1px 0 rgba(255,255,255,.32),0 10px 26px rgba(0,0,0,.20);
+  --gl-ease:cubic-bezier(.22,1,.36,1);
+}
+html:not(.tr) #bg::after{background:linear-gradient(180deg,rgba(12,4,12,.18),rgba(12,4,12,.42))!important}
+.pn,.card,.ver,.bt,.lg,.tile{
+  background:var(--gl-bg)!important;
+  border:1px solid var(--gl-border)!important;
+  box-shadow:var(--gl-rim)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(165%)!important;backdrop-filter:blur(16px) saturate(165%)!important;
+  transition:transform .18s var(--gl-ease),border-color .22s var(--gl-ease),background-color .22s var(--gl-ease),opacity .22s var(--gl-ease)!important;
+}
+.top,.hd{
+  background:linear-gradient(180deg,rgba(20,7,18,.42),rgba(20,7,18,.18))!important;
+  border-bottom:1px solid rgba(255,255,255,.18)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(170%)!important;backdrop-filter:blur(18px) saturate(170%)!important;
+}
+.inp,.pill:not(.p):not(.on):not(.active),.chip:not(.on):not(.active),.seg:not(.on):not(.active),.btn.s,.ib,.bk,.eye,.m,.tg,.tg2:not([aria-pressed=true]){
+  background:var(--gl-bg-strong)!important;
+  border:1px solid rgba(255,255,255,.24)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28)!important;
+  transition:transform .16s var(--gl-ease),border-color .2s var(--gl-ease),background-color .2s var(--gl-ease)!important;
+}
+.btn.p,.pill.p,.chip.on,.seg.on,.tg2[aria-pressed=true]{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 6px 18px rgba(255,95,184,.28)!important;
+  transition:transform .16s var(--gl-ease),opacity .18s var(--gl-ease)!important;
+}
+button:not(:disabled):active,.chip:active,.seg:active,.pill:active,.ib:active,.bk:active,.card[role=button]:active{
+  transform:scale(.972)!important;
+}
+@keyframes glassFadeRise{
+  from{opacity:0;transform:translate3d(0,14px,0) scale(.976)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+.app>*{
+  animation:glassFadeRise .44s var(--gl-ease) both;
+}
+.app>*:nth-child(1){animation-delay:0ms}
+.app>*:nth-child(2){animation-delay:35ms}
+.app>*:nth-child(3){animation-delay:70ms}
+.app>*:nth-child(4){animation-delay:105ms}
+.app>*:nth-child(5){animation-delay:140ms}
+.app>*:nth-child(6){animation-delay:175ms}
+.app>*:nth-child(7){animation-delay:210ms}
+.app>*:nth-child(n+8){animation-delay:240ms}
+.card,.pn{animation:glassFadeRise .46s var(--gl-ease) both}
+.top,.hd{animation:glassFadeRise .34s var(--gl-ease) both}
+#isi,#isirp{animation:none!important;transition:none!important}#skv{visibility:visible!important}.pn{animation:glassFadeRise .42s var(--gl-ease) both}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .pn,.card,.ver,.bt,.lg,.tile{background:rgba(30,10,28,.62)!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .app>*,.card,.pn,.top,.hd{animation:none!important}
+  button,.chip,.seg,.pill,.ib,.bk,.inp,.card,.pn{transition:none!important}
+}
+</style></body><style id="ringan">*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 body{background-image:none!important;background-attachment:scroll!important}
 #bg{transform:translateZ(0)}
 .card,.inp,.pill:not(.p):not(.on),.pn,.tile,.chip:not(.on),.lg,.emp{background:rgba(40,14,34,.82)!important}

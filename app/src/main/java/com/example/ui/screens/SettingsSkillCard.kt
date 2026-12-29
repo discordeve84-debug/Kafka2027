@@ -64,6 +64,7 @@ import com.example.data.settings.CustomThemeStore
 import com.example.data.settings.HomeThemeAssetResponder
 import com.example.ui.components.DmSansFontFamily
 import com.example.ui.theme.AppMotion
+import com.example.ui.theme.glassEntrance
 import org.json.JSONObject
 
 private const val SKILL_ASSET_URL = "file:///android_asset/menu/skill.html"
@@ -88,6 +89,7 @@ internal fun SettingsSkillCard(
     Column(
         modifier = modifier
             .fillMaxWidth()
+            .glassEntrance(index = 3)
             .clip(cardShape)
             .background(SettingsPalette.CardBg)
             .border(1.dp, SettingsPalette.CardBorder, cardShape)

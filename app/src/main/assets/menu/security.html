@@ -88,6 +88,65 @@ html:not(.tr),html:not(.tr) body{background-color:#12060f}
 
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.item,.token,.recent,.cur,.horo{background-color:#2a1121!important}}
 @media (prefers-reduced-transparency:reduce){.card:not(.active),.item:not(.active),.token,.recent,.cur,.horo{background-color:#2a1121!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style><style id="glass-redesign-v2">
+:root{
+  --gl-bg:linear-gradient(135deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.03) 52%,rgba(255,255,255,.08) 100%),rgba(24,8,22,.28);
+  --gl-bg-strong:linear-gradient(135deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 100%),rgba(22,7,20,.44);
+  --gl-border:rgba(255,255,255,.26);
+  --gl-rim:inset 0 1px 0 rgba(255,255,255,.32),0 10px 26px rgba(0,0,0,.20);
+  --gl-ease:cubic-bezier(.22,1,.36,1);
+}
+html:not(.tr) #bg::after{background:linear-gradient(180deg,rgba(12,4,12,.18),rgba(12,4,12,.42))!important}
+.card,.hero,.sum>div,.sec,.last,.prog{
+  background:var(--gl-bg)!important;
+  border:1px solid var(--gl-border)!important;
+  box-shadow:var(--gl-rim)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(165%)!important;backdrop-filter:blur(16px) saturate(165%)!important;
+  transition:transform .18s var(--gl-ease),border-color .22s var(--gl-ease),background-color .22s var(--gl-ease),opacity .22s var(--gl-ease)!important;
+}
+.top,.hd{
+  background:linear-gradient(180deg,rgba(20,7,18,.42),rgba(20,7,18,.18))!important;
+  border-bottom:1px solid rgba(255,255,255,.18)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(170%)!important;backdrop-filter:blur(18px) saturate(170%)!important;
+}
+.inp,.pill:not(.p):not(.on):not(.active),.chip:not(.on):not(.active),.seg:not(.on):not(.active),.btn.s,.ib,.bk,.eye,.m,.tg,.tg2:not([aria-pressed=true]){
+  background:var(--gl-bg-strong)!important;
+  border:1px solid rgba(255,255,255,.24)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28)!important;
+  transition:transform .16s var(--gl-ease),border-color .2s var(--gl-ease),background-color .2s var(--gl-ease)!important;
+}
+.btn.p,.pill.p,.chip.on,.seg.on,.tg2[aria-pressed=true]{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 6px 18px rgba(255,95,184,.28)!important;
+  transition:transform .16s var(--gl-ease),opacity .18s var(--gl-ease)!important;
+}
+button:not(:disabled):active,.chip:active,.seg:active,.pill:active,.ib:active,.bk:active,.card[role=button]:active{
+  transform:scale(.972)!important;
+}
+@keyframes glassFadeRise{
+  from{opacity:0;transform:translate3d(0,14px,0) scale(.976)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+.app>*{
+  animation:glassFadeRise .44s var(--gl-ease) both;
+}
+.app>*:nth-child(1){animation-delay:0ms}
+.app>*:nth-child(2){animation-delay:35ms}
+.app>*:nth-child(3){animation-delay:70ms}
+.app>*:nth-child(4){animation-delay:105ms}
+.app>*:nth-child(5){animation-delay:140ms}
+.app>*:nth-child(6){animation-delay:175ms}
+.app>*:nth-child(7){animation-delay:210ms}
+.app>*:nth-child(n+8){animation-delay:240ms}
+.card,.pn{animation:glassFadeRise .46s var(--gl-ease) both}
+.top,.hd{animation:glassFadeRise .34s var(--gl-ease) both}
+.card:nth-of-type(2){animation-delay:60ms}.card:nth-of-type(3){animation-delay:110ms}.card:nth-of-type(4){animation-delay:160ms}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .card,.hero,.sum>div,.sec,.last,.prog{background:rgba(30,10,28,.62)!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .app>*,.card,.pn,.top,.hd{animation:none!important}
+  button,.chip,.seg,.pill,.ib,.bk,.inp,.card,.pn{transition:none!important}
+}
 </style></head><body>
 <div id="bg"></div>
 <header class="top"><button class="m" id="hb" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h1>Security</h1><span class="tg" id="dtag">DATA CONTOH</span></header>

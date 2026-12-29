@@ -75,6 +75,7 @@ import com.example.ui.components.LiveConnectionIndicator
 import com.example.ui.components.MagentaPillButton
 import com.example.ui.components.WingOrnamentMode
 import com.example.ui.theme.AppMotion
+import com.example.ui.theme.glassEntrance
 import kotlinx.coroutines.Dispatchers
 import com.example.ui.theme.MagentaAccentText
 import com.example.ui.theme.MagentaBannerBg
@@ -282,10 +283,13 @@ fun DebugScreen(
 
             // Diagnostic status card
             Surface(
-                shape = RoundedCornerShape(18.dp),
-                color = MagentaCard.copy(alpha = 0.94f),
-                border = BorderStroke(1.dp, MagentaBorder),
-                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                color = MagentaCard.copy(alpha = 0.42f),
+                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.28f)),
+                shadowElevation = 6.dp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .glassEntrance(index = 1),
             ) {
                 Column(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -483,10 +487,13 @@ private fun DebugLogRow(entry: TermuxLogEntry) {
     }
 
     Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = MagentaCard.copy(alpha = 0.90f),
-        border = BorderStroke(1.dp, levelColor.copy(alpha = 0.35f)),
-        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = MagentaCard.copy(alpha = 0.38f),
+        border = BorderStroke(1.dp, levelColor.copy(alpha = 0.45f)),
+        shadowElevation = 4.dp,
+        modifier = Modifier
+            .fillMaxWidth()
+            .glassEntrance(index = 0),
     ) {
         Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
             Row(

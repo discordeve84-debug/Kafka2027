@@ -83,57 +83,58 @@ import com.example.data.local.TokenStatsCalculator
 import com.example.ui.components.CrimsonTextFontFamily
 import com.example.ui.components.DmSansFontFamily
 import com.example.ui.theme.AppMotion
+import com.example.ui.theme.glassEntrance
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
 internal object SettingsPalette {
     val BgDark = Color(0xFF12060F)
-    val CardBg = Color(0xD11F0E1C) // rgba(31, 14, 28, 0.82)
-    val CardBorder = Color(0xFF5A2D52)
-    val InputBg = Color(0xE0160914) // rgba(22, 9, 20, 0.88)
+    val CardBg = Color(0x4D1F0E1C) // transparent glass ~30%
+    val CardBorder = Color(0x45FFFFFF) // luminous hairline rim
+    val InputBg = Color(0x59160914) // transparent input ~35%
     val InputFocusBorder = Color(0xFFFF5CAB)
-    val PillBg = Color(0xB8140812) // rgba(20, 8, 18, 0.72)
-    val PillBorder = Color(0xFFA0386F)
+    val PillBg = Color(0x52140812) // transparent pill ~32%
+    val PillBorder = Color(0x66FF7AC0)
     val PrimaryPink = Color(0xFFFF4FA8)
     val PrimaryPinkDeep = Color(0xFFC2185B)
-    val PrimaryBorder = Color(0xFFFF6FB5)
+    val PrimaryBorder = Color(0xFFFF88CA)
     val SwitchActiveTrack = Color(0xFFB8127A)
-    val SwitchInactiveTrack = Color(0xFF1B0B19)
-    val TitlePink = Color(0xFFFF8CC6)
-    val IconPink = Color(0xFFFF6FB5)
-    val BadgeBg = Color(0xFF5B1A45)
-    val BadgeText = Color(0xFFFFD0E6)
+    val SwitchInactiveTrack = Color(0x661B0B19)
+    val TitlePink = Color(0xFFFF9BD0)
+    val IconPink = Color(0xFFFF79BE)
+    val BadgeBg = Color(0x735B1A45)
+    val BadgeText = Color(0xFFFFE0EE)
     val TextPrimary = Color(0xFFFBEAF3)
-    val TextLabel = Color(0xFFE6CFDC)
-    val TextSub = Color(0xFFC9A8BB)
-    val TextSubtitle = Color(0xFFC4A5B8)
-    val TextMuted = Color(0xFFB895AA)
-    val TextAxis = Color(0xFFA8869B)
+    val TextLabel = Color(0xFFEEDBE6)
+    val TextSub = Color(0xFFD6B9C9)
+    val TextSubtitle = Color(0xFFD2B5C6)
+    val TextMuted = Color(0xFFC7A8BA)
+    val TextAxis = Color(0xFFB898AC)
     val LocationActive = Color(0xFF4EE6A8)
 
     // Kartu limit token roleplay (#crp)
-    val RoleplayCardBg = Color(0xDB0E1826)
-    val RoleplayCardBorder = Color(0xFF27507A)
-    val RoleplayIconBlue = Color(0xFF5FB4FF)
-    val RoleplayBadgeBg = Color(0xFF16406E)
-    val RoleplayBadgeText = Color(0xFFD5ECFF)
-    val RoleplayInputBg = Color(0xE6090F18)
-    val RoleplayInputFocusBorder = Color(0xFF5FB4FF)
-    val RoleplaySubBlue = Color(0xFFA9C4DC)
+    val RoleplayCardBg = Color(0x540E1826)
+    val RoleplayCardBorder = Color(0x665FB4FF)
+    val RoleplayIconBlue = Color(0xFF6BC0FF)
+    val RoleplayBadgeBg = Color(0x6E16406E)
+    val RoleplayBadgeText = Color(0xFFDDF0FF)
+    val RoleplayInputBg = Color(0x5C090F18)
+    val RoleplayInputFocusBorder = Color(0xFF6BC0FF)
+    val RoleplaySubBlue = Color(0xFFBDD4E8)
 
     // Kartu horoskop: ungu (#chor)
-    val HoroscopeCardBg = Color(0xDB1A0F28)
-    val HoroscopeCardBorder = Color(0xFF5B3A86)
-    val HoroscopeIconPurple = Color(0xFFC9A2FF)
-    val HoroscopeTagText = Color(0xFFCDB8E8)
-    val HoroscopeTileBg = Color(0xCC0E0818)
-    val HoroscopeGlyphPurple = Color(0xFFD9C4F5)
-    val HoroscopeLabelPurple = Color(0xFFB9A3D6)
-    val HoroscopeSelectedBorder = Color(0xFFC9A2FF)
-    val HoroscopeSelectedTop = Color(0xFF7A3FC4)
-    val HoroscopeSelectedBottom = Color(0xFF4A1F86)
+    val HoroscopeCardBg = Color(0x541A0F28)
+    val HoroscopeCardBorder = Color(0x66C9A2FF)
+    val HoroscopeIconPurple = Color(0xFFD1B0FF)
+    val HoroscopeTagText = Color(0xFFD7C5F0)
+    val HoroscopeTileBg = Color(0x4D0E0818)
+    val HoroscopeGlyphPurple = Color(0xFFE1CEFA)
+    val HoroscopeLabelPurple = Color(0xFFC8B5E2)
+    val HoroscopeSelectedBorder = Color(0xFFD4B5FF)
+    val HoroscopeSelectedTop = Color(0xB87A3FC4)
+    val HoroscopeSelectedBottom = Color(0xB84A1F86)
     val HoroscopeSelectedGlow = Color(0x669B5CFF)
-    val HoroscopeInfoText = Color(0xFFBFA9DB)
+    val HoroscopeInfoText = Color(0xFFCBB8E6)
 }
 
 object SettingsTokenBarMath {
@@ -230,12 +231,32 @@ internal fun SettingsGlassCard(
     Surface(
         shape = RoundedCornerShape(20.dp),
         color = containerColor,
-        border = BorderStroke(1.dp, borderColor),
-        modifier = modifier.fillMaxWidth(),
+        border = BorderStroke(
+            width = 1.dp,
+            brush = Brush.verticalGradient(
+                colors = listOf(
+                    Color.White.copy(alpha = 0.34f),
+                    borderColor.copy(alpha = 0.50f),
+                ),
+            ),
+        ),
+        shadowElevation = 6.dp,
+        modifier = modifier
+            .fillMaxWidth()
+            .glassEntrance(index = 1),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .background(
+                    Brush.linearGradient(
+                        colors = listOf(
+                            Color.White.copy(alpha = 0.14f),
+                            Color.Transparent,
+                            Color.White.copy(alpha = 0.04f),
+                        ),
+                    ),
+                )
                 .padding(14.dp),
         ) {
             content()

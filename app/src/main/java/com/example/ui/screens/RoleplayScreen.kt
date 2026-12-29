@@ -129,10 +129,10 @@ import com.example.ui.theme.StatusWarning
 import kotlinx.coroutines.Dispatchers
 
 private val RoleplayBg = Color(0xFF12070F)
-private val RoleplayHeaderBg = Color(0xCC12070F)
+private val RoleplayHeaderBg = Color(0x5212070F)
 private val RoleplayChatBg = Color(0xFF100711)
-private val RoleplayCardBg = Color(0xFF220D1C)
-private val RoleplayCharacterBubbleBg = Color(0xE8220D1C)
+private val RoleplayCardBg = Color(0x4D220D1C)
+private val RoleplayCharacterBubbleBg = Color(0x5C220D1C)
 private val RoleplayAccent = Color(0xFFFF4FA3)
 private val RoleplayText = Color(0xFFFFEAF4)
 private val RoleplayMuted = Color(0xFFC796AF)

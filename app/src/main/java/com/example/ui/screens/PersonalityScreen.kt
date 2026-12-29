@@ -67,6 +67,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import com.example.ui.theme.AppMotion
+import com.example.ui.theme.glassEntrance
 import com.example.ui.theme.PlayfairDisplayFontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -345,10 +346,12 @@ fun PersonalityScreen(
 
                 Surface(
                     shape = RoundedCornerShape(20.dp),
-                    color = Color(0x942A1121),
-                    border = BorderStroke(1.dp, Color(0x2EFFFFFF)),
+                    color = Color(0x4D2A1121),
+                    border = BorderStroke(1.dp, Color(0x45FFFFFF)),
+                    shadowElevation = 6.dp,
                     modifier = Modifier
                         .fillMaxWidth()
+                        .glassEntrance(index = 2)
                         .testTag("personality_preview_box"),
                 ) {
                     Column(
