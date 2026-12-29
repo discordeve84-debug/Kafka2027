@@ -96,6 +96,7 @@ import coil.request.CachePolicy
 import coil.request.ImageRequest
 import coil.size.Size
 import com.example.ui.theme.AppMotion
+import com.example.ui.theme.glassEntrance
 import kotlinx.coroutines.Dispatchers
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -185,7 +186,7 @@ fun SettingsScreen(
         BuildConfig.VERSION_NAME.takeIf { it.isNotBlank() } ?: runCatching {
             @Suppress("DEPRECATION")
             context.packageManager.getPackageInfo(context.packageName, 0).versionName
-        }.getOrNull().orEmpty().ifBlank { "4.9.5" }
+        }.getOrNull().orEmpty().ifBlank { "5.0.0" }
     }
 
     val locationPermissionLauncher = rememberLauncherForActivityResult(
@@ -308,7 +309,8 @@ fun SettingsScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 18.dp)
                     .navigationBarsPadding()
-                    .padding(bottom = 26.dp),
+                    .padding(bottom = 26.dp)
+                    .glassEntrance(index = 0),
             ) {
                 // 1. Kartu "Limit token hari ini"
                 Spacer(modifier = Modifier.height(12.dp))

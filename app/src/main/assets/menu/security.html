@@ -126,25 +126,25 @@ button:not(:disabled):active,.chip:active,.seg:active,.pill:active,.ib:active,.b
   from{opacity:0;transform:translate3d(0,14px,0) scale(.96);filter:blur(4px)}
   to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0px)}
 }
-.app>*{
+html.gl-open-anim .app>*{
   animation:glassFadeRise .26s var(--gl-ease) both;
 }
-.app>*:nth-child(1){animation-delay:0ms}
-.app>*:nth-child(2){animation-delay:35ms}
-.app>*:nth-child(3){animation-delay:70ms}
-.app>*:nth-child(4){animation-delay:105ms}
-.app>*:nth-child(5){animation-delay:140ms}
-.app>*:nth-child(6){animation-delay:175ms}
-.app>*:nth-child(7){animation-delay:210ms}
-.app>*:nth-child(n+8){animation-delay:240ms}
-.card,.pn{animation:glassFadeRise .26s var(--gl-ease) both}
-.top,.hd{animation:glassFadeRise .22s var(--gl-ease) both}
-.card:nth-of-type(2){animation-delay:60ms}.card:nth-of-type(3){animation-delay:110ms}.card:nth-of-type(4){animation-delay:160ms}
+html.gl-open-anim .app>*:nth-child(1){animation-delay:0ms}
+html.gl-open-anim .app>*:nth-child(2){animation-delay:24ms}
+html.gl-open-anim .app>*:nth-child(3){animation-delay:48ms}
+html.gl-open-anim .app>*:nth-child(4){animation-delay:72ms}
+html.gl-open-anim .app>*:nth-child(5){animation-delay:96ms}
+html.gl-open-anim .app>*:nth-child(6){animation-delay:120ms}
+html.gl-open-anim .app>*:nth-child(7){animation-delay:144ms}
+html.gl-open-anim .app>*:nth-child(n+8){animation-delay:168ms}
+html.gl-open-anim .card,html.gl-open-anim .pn{animation:glassFadeRise .26s var(--gl-ease) both}
+html.gl-open-anim .top,html.gl-open-anim .hd{animation:glassFadeRise .22s var(--gl-ease) both}
+html.gl-open-anim .card:nth-of-type(2){animation-delay:60ms}html.gl-open-anim .card:nth-of-type(3){animation-delay:110ms}html.gl-open-anim .card:nth-of-type(4){animation-delay:160ms}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .card,.hero,.sum>div,.sec,.last,.prog{background:rgba(30,10,28,.62)!important}
 }
 @media (prefers-reduced-motion:reduce){
-  .app>*,.card,.pn,.top,.hd{animation:none!important}
+  .app>*,.card,.pn,html.gl-open-anim .top,html.gl-open-anim .hd{animation:none!important}
   button,.chip,.seg,.pill,.ib,.bk,.inp,.card,.pn{transition:none!important}
 }
 </style></head><body>
@@ -226,4 +226,4 @@ if(q.get('transparan')==='1'){document.documentElement.classList.add('tr')}
 if(window.Android&&Android.startScan&&!q.get('demo')){$('dtag').style.display='none'}
 if(q.get('hasil')){CK.forEach(function(c){setCheck(c.key,DEMO[c.key])});finish()}
 })();
-</script></body></html>
+</script><script id="menu-open-anim-v1">(function(w,d){var r=d.documentElement,raf=w.requestAnimationFrame||function(f){return w.setTimeout(f,16);};var reduced=function(){try{return w.matchMedia&&w.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}};var timer=0;function play(){if(reduced()){r.classList.remove("gl-open-anim");return;}if(timer){w.clearTimeout(timer);timer=0;}r.classList.remove("gl-open-anim");raf(function(){raf(function(){r.classList.add("gl-open-anim");timer=w.setTimeout(function(){r.classList.remove("gl-open-anim");timer=0;},650);});});}w.__kafkaPlayMenuOpen=play;if(d.readyState==="loading"){d.addEventListener("DOMContentLoaded",play,{once:true});}else{play();}w.addEventListener("pageshow",function(e){if(e&&e.persisted)play();});})(window,document);</script></body></html>

@@ -251,6 +251,18 @@ fun AiSayaApp(viewModel: AiSayaViewModel = viewModel()) {
         }
     }
 
+    LaunchedEffect(currentRoute, showIntroSplash) {
+        if (showIntroSplash) return@LaunchedEffect
+        when (currentRoute) {
+            Routes.HOME -> homeWebController.notifyMenuOpened()
+            Routes.SECURITY -> securityWebController.notifyMenuOpened()
+            Routes.THEME -> themeWebController.notifyMenuOpened()
+            Routes.STATS -> statsWebController.notifyMenuOpened()
+            Routes.ROLEPLAY_STATS -> roleplayStatsWebController.notifyMenuOpened()
+            Routes.GITHUB -> githubWebController.notifyMenuOpened()
+        }
+    }
+
     // Defer drawer bitmap decode, 9Router/Termux, and Hermes indexing until video finishes and transition settles.
     LaunchedEffect(showIntroSplash, keepSplashMounted) {
         if (!showIntroSplash && !keepSplashMounted && !allowDeferredStartup) {

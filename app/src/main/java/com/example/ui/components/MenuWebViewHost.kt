@@ -568,6 +568,10 @@ class MenuWebViewController {
         }
     }
 
+    fun notifyMenuOpened() {
+        evaluateJs("if(window.__kafkaPlayMenuOpen){window.__kafkaPlayMenuOpen();}")
+    }
+
     fun evaluateJs(script: String) {
         val runOnMain = Runnable {
             val wv = webView

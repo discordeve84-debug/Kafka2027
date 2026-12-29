@@ -111,6 +111,7 @@ import coil.request.ImageRequest
 import coil.size.Size
 import com.example.R
 import com.example.ui.theme.AppMotion
+import com.example.ui.theme.glassEntrance
 import kotlinx.coroutines.Dispatchers
 import com.example.data.agent.AgentProfile
 import com.example.data.chat.ChatAnalysisProfile
@@ -318,7 +319,9 @@ fun ChatScreen(
         )
 
         Column(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .glassEntrance(index = 0),
         ) {
             // Unified Replica Top Header: Menu heart, Kafka + active personality, Status pill, History, + Baru
             Box(

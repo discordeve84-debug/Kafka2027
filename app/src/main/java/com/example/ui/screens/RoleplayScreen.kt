@@ -121,6 +121,7 @@ import com.example.data.settings.AppThemeMode
 import com.example.ui.RouterStatus
 import com.example.ui.components.LoveMenuButton
 import com.example.ui.theme.AppMotion
+import com.example.ui.theme.glassEntrance
 import com.example.ui.theme.PlayfairDisplayFontFamily
 import com.example.ui.theme.PlusJakartaFontFamily
 import com.example.ui.theme.StatusError
@@ -321,7 +322,8 @@ private fun RoleplayModeSelectScreen(
                 .fillMaxSize()
                 .widthIn(max = 430.dp)
                 .statusBarsPadding()
-                .navigationBarsPadding(),
+                .navigationBarsPadding()
+                .glassEntrance(index = 0),
         ) {
             // Top header bar overlaid transparently over the upper hero artwork
             Row(

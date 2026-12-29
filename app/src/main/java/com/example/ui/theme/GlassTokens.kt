@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 
 /**
  * Shared transparent glassmorphism tokens and helper composables.
@@ -141,28 +142,30 @@ fun Modifier.glassSurface(
  */
 fun Modifier.glassEntrance(
     index: Int = 0,
-    @Suppress("UNUSED_PARAMETER") delayStepMs: Long = 0L,
+    delayStepMs: Long = 24L,
 ): Modifier = composed {
     val context = LocalContext.current
     val reduceMotion = remember(context) { AppMotion.isReduceMotionEnabled(context) }
-    var settled by remember { mutableStateOf(reduceMotion) }
+    var visible by remember { mutableStateOf(reduceMotion) }
 
-    LaunchedEffect(reduceMotion) {
-        if (!reduceMotion && !settled) {
-            settled = true
+    LaunchedEffect(reduceMotion, index) {
+        if (!reduceMotion && !visible) {
+            val cappedDelay = index.coerceIn(0, 5) * delayStepMs.coerceIn(0L, 45L)
+            if (cappedDelay > 0L) delay(cappedDelay)
+            visible = true
         }
     }
 
     val progress by animateFloatAsState(
-        targetValue = if (settled) 1f else 0f,
-        animationSpec = AppMotion.tweenSpec(context, baseMs = 180),
+        targetValue = if (visible) 1f else 0f,
+        animationSpec = AppMotion.tweenSpec(context, baseMs = 240),
         label = "glass_entrance_$index",
     )
 
     this.graphicsLayer {
-        alpha = 1f
-        translationY = (1f - progress) * 10.dp.toPx()
-        val s = 0.97f + (0.03f * progress)
+        alpha = 0.25f + (0.75f * progress)
+        translationY = (1f - progress) * 14.dp.toPx()
+        val s = 0.96f + (0.04f * progress)
         scaleX = s
         scaleY = s
     }
