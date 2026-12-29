@@ -456,7 +456,7 @@ object MenuWebViewConfig {
         context = context,
         menuFileName = "navigation_drawer.html",
         themeMode = themeMode,
-        extraQuery = "v=$versionName&embed=1&rev=v8j",
+        extraQuery = "v=$versionName&embed=1&rev=v8l",
     )
 
     fun resolveSecurityUrl(

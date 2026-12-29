@@ -240,14 +240,14 @@ fun AiSayaApp(viewModel: AiSayaViewModel = viewModel()) {
         }
     }
 
-    // Hold TextureView on its last frame while Home fades in (250 ms); release ExoPlayer only after transition ends.
+    // Preload Home assets immediately on launch and drop splash overlay with 0ms delay when done.
+    LaunchedEffect(Unit) {
+        HomeImagePreloader.preload(context)
+    }
+
     LaunchedEffect(showIntroSplash) {
-        if (!showIntroSplash) {
-            HomeImagePreloader.preload(context)
-            if (keepSplashMounted) {
-                delay(AppMotion.durationMs(context).toLong() + 40L)
-                keepSplashMounted = false
-            }
+        if (!showIntroSplash && keepSplashMounted) {
+            keepSplashMounted = false
         }
     }
 
@@ -518,7 +518,7 @@ fun AiSayaApp(viewModel: AiSayaViewModel = viewModel()) {
         val appPalette = LocalAppPalette.current
         EdgeToEdgeDrawerHost(
             isOpen = isDrawerOpen,
-            allowPreload = !showIntroSplash || allowDeferredStartup,
+            allowPreload = true,
             activeMenuId = activeDrawerMenuId,
             usedTokens = todayUsedTokens,
             roleplayUsedTokens = todayRoleplayUsedTokens,
@@ -579,18 +579,6 @@ fun AiSayaApp(viewModel: AiSayaViewModel = viewModel()) {
                         .padding(innerPadding)
                         .consumeWindowInsets(innerPadding),
                 ) {
-                    if (keepSplashMounted) {
-                        SplashKafkaAutoScreen(
-                            onFinished = { showIntroSplash = false },
-                        )
-                    }
-
-                    AnimatedVisibility(
-                        visible = !showIntroSplash,
-                        enter = fadeIn(animationSpec = AppMotion.fadeInSpec(context)),
-                        exit = ExitTransition.None,
-                        modifier = Modifier.fillMaxSize(),
-                    ) {
                     NavHost(
                         navController = navController,
                         startDestination = Routes.HOME,
@@ -598,6 +586,7 @@ fun AiSayaApp(viewModel: AiSayaViewModel = viewModel()) {
                         exitTransition = { AppMotion.menuExitTransition(context) },
                         popEnterTransition = { AppMotion.menuPopEnterTransition(context) },
                         popExitTransition = { AppMotion.menuPopExitTransition(context) },
+                        modifier = Modifier.fillMaxSize(),
                     ) {
                         composable(Routes.HOME) {
                             HomeScreen(
@@ -629,7 +618,7 @@ fun AiSayaApp(viewModel: AiSayaViewModel = viewModel()) {
                                 onBeforeLaunchTermux = {
                                     suppressNextBackgroundAutoStop = true
                                 },
-                                pauseBackgroundUpdates = isDrawerOpen,
+                                pauseBackgroundUpdates = isDrawerOpen || showIntroSplash,
                             )
                         }
 
@@ -949,8 +938,16 @@ fun AiSayaApp(viewModel: AiSayaViewModel = viewModel()) {
                         )
                     }
                 }
+
+                if (keepSplashMounted) {
+                    SplashKafkaAutoScreen(
+                        onFinished = {
+                            showIntroSplash = false
+                            keepSplashMounted = false
+                        },
+                    )
+                }
             }
-        }
     }
     }
 

@@ -56,7 +56,7 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscro
 .slider{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;background:#1a0716}
 .slider.drag{cursor:grabbing}
 .slider:after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--pink);pointer-events:none;z-index:3}
-.track{display:flex;height:100%;transition:transform .45s cubic-bezier(.4,0,.2,1);will-change:transform}
+.track{display:flex;height:100%;transition:transform .45s cubic-bezier(0.16,1,0.3,1)}
 .sl{flex:0 0 100%;height:100%;background-size:cover;background-position:center;pointer-events:none}
 .greet{position:absolute;right:11px;top:8px;text-align:right;pointer-events:none;z-index:2;text-shadow:0 1px 6px #000,0 0 12px rgba(0,0,0,.8)}.greet b{display:block;font:500 15px "Playfair Display",Georgia,"DejaVu Serif",serif;color:#fff}.greet span{font:400 9.5px "Playfair Display",Georgia,"DejaVu Serif",serif;color:#ffe3f3}
 .dots{position:absolute;left:0;right:0;bottom:7px;display:flex;justify-content:center;gap:5px;z-index:2}
@@ -80,13 +80,13 @@ html:not(.tr),html:not(.tr) body{background-color:#12060f}
 
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.item,.token,.recent,.cur,.horo{background-color:#2a1121!important}}
 @media (prefers-reduced-transparency:reduce){.card:not(.active),.item:not(.active),.token,.recent,.cur,.horo{background-color:#2a1121!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
-</style><style id="slider-v5">.track{transition:transform .7s cubic-bezier(.22,1,.36,1)}.sl{transform:none;opacity:1}.dots{gap:8px}.dots i{position:relative}.dots i::after{content:"";position:absolute;inset:-12px -4px}h2{line-height:1.5;text-wrap:balance}@media (prefers-reduced-motion:reduce){.track,.sl{transition:none}}</style><style id="glass-redesign-v2">
+</style><style id="slider-v5">.track{transition:transform .58s cubic-bezier(0.16,1,0.3,1)}.sl{transform:none;opacity:1}.dots{gap:8px}.dots i{position:relative}.dots i::after{content:"";position:absolute;inset:-12px -4px}h2{line-height:1.5;text-wrap:balance}@media (prefers-reduced-motion:reduce){.track,.sl{transition:none}}</style><style id="glass-redesign-v2">
 :root{
   --gl-bg:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.03) 55%,rgba(255,255,255,.09) 100%),rgba(24,8,22,.28);
   --gl-bg-strong:linear-gradient(135deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.05) 100%),rgba(22,7,20,.42);
   --gl-border:rgba(255,255,255,.26);
   --gl-rim:inset 0 1px 0 rgba(255,255,255,.32),0 10px 26px rgba(0,0,0,.22);
-  --gl-ease:cubic-bezier(.22,1,.36,1);
+  --gl-ease:cubic-bezier(0.16,1,0.3,1);
 }
 .app:before{background:linear-gradient(180deg,rgba(14,4,14,.08),rgba(14,4,14,.28) 55%,rgba(12,3,12,.52))!important}
 .hdr .pill,.ver,.loc,.cd,.recent,.horo,.chip:not(.active):not(.on){
@@ -95,7 +95,7 @@ html:not(.tr),html:not(.tr) body{background-color:#12060f}
   box-shadow:var(--gl-rim)!important;
   -webkit-backdrop-filter:blur(16px) saturate(165%)!important;
   backdrop-filter:blur(16px) saturate(165%)!important;
-  transition:transform .18s var(--gl-ease),border-color .22s var(--gl-ease),background-color .22s var(--gl-ease),opacity .22s var(--gl-ease)!important;
+  transition:transform .14s var(--gl-ease),border-color .18s var(--gl-ease),background-color .18s var(--gl-ease),opacity .18s var(--gl-ease)!important;
 }
 .logo{
   background:var(--gl-bg-strong)!important;
@@ -103,7 +103,7 @@ html:not(.tr),html:not(.tr) body{background-color:#12060f}
   box-shadow:var(--gl-rim)!important;
   -webkit-backdrop-filter:blur(14px) saturate(160%)!important;
   backdrop-filter:blur(14px) saturate(160%)!important;
-  transition:transform .18s var(--gl-ease),border-color .2s var(--gl-ease)!important;
+  transition:transform .14s var(--gl-ease),border-color .18s var(--gl-ease)!important;
 }
 .cur{
   background:linear-gradient(135deg,rgba(255,95,184,.36),rgba(120,18,90,.42))!important;
@@ -111,7 +111,7 @@ html:not(.tr),html:not(.tr) body{background-color:#12060f}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 6px 18px rgba(0,0,0,.2)!important;
   -webkit-backdrop-filter:blur(14px) saturate(165%)!important;
   backdrop-filter:blur(14px) saturate(165%)!important;
-  transition:transform .18s var(--gl-ease),border-color .2s var(--gl-ease)!important;
+  transition:transform .14s var(--gl-ease),border-color .18s var(--gl-ease)!important;
 }
 .slider{
   background:rgba(16,6,16,.38)!important;
@@ -122,7 +122,7 @@ html:not(.tr),html:not(.tr) body{background-color:#12060f}
   box-shadow:inset 0 0 0 1px rgba(255,95,184,.28)!important;
 }
 .logo:active,.hdr .pill:active,.ver:active,.cd:active,.recent .cur:active,.recent .chip:active,.horo:active,.loc:active{
-  transform:scale(.972)!important;
+  transform:scale(.97)!important;
 }
 .dots i{
   background:rgba(255,255,255,.46)!important;
@@ -133,16 +133,16 @@ html:not(.tr),html:not(.tr) body{background-color:#12060f}
   box-shadow:0 0 10px rgba(255,95,184,.75)!important;
 }
 @keyframes glassFadeRise{
-  from{opacity:0;transform:translate3d(0,14px,0) scale(.975)}
-  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+  from{opacity:0;transform:translate3d(0,10px,0) scale(.96);filter:blur(4px)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0px)}
 }
-.scroll>.hdr{animation:glassFadeRise .42s var(--gl-ease) both;animation-delay:0ms}
-.scroll>.hero{animation:glassFadeRise .48s var(--gl-ease) both;animation-delay:45ms}
-.scroll>.sec{animation:glassFadeRise .44s var(--gl-ease) both;animation-delay:85ms}
-.scroll>.cds>.cd:nth-child(1){animation:glassFadeRise .46s var(--gl-ease) both;animation-delay:115ms}
-.scroll>.cds>.cd:nth-child(2){animation:glassFadeRise .46s var(--gl-ease) both;animation-delay:155ms}
-.scroll>.row{animation:glassFadeRise .50s var(--gl-ease) both;animation-delay:195ms}
-.scroll>.loc{animation:glassFadeRise .48s var(--gl-ease) both;animation-delay:235ms}
+.scroll>.hdr{animation:glassFadeRise .22s var(--gl-ease) both;animation-delay:0ms}
+.scroll>.hero{animation:glassFadeRise .26s var(--gl-ease) both;animation-delay:18ms}
+.scroll>.sec{animation:glassFadeRise .24s var(--gl-ease) both;animation-delay:36ms}
+.scroll>.cds>.cd:nth-child(1){animation:glassFadeRise .24s var(--gl-ease) both;animation-delay:54ms}
+.scroll>.cds>.cd:nth-child(2){animation:glassFadeRise .24s var(--gl-ease) both;animation-delay:72ms}
+.scroll>.row{animation:glassFadeRise .26s var(--gl-ease) both;animation-delay:90ms}
+.scroll>.loc{animation:glassFadeRise .24s var(--gl-ease) both;animation-delay:108ms}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .hdr .pill,.ver,.loc,.cd,.recent,.horo,.chip:not(.active):not(.on),.logo{background:rgba(32,12,28,.62)!important}
 }

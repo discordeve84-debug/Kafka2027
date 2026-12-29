@@ -51,7 +51,7 @@ private class SplashKafkaJsBridge(
     @JavascriptInterface
     fun splashSelesai() {
         if (completed.compareAndSet(false, true)) {
-            mainHandler.post { onDone() }
+            mainHandler.postAtFrontOfQueue { onDone() }
         }
     }
 }

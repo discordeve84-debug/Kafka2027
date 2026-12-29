@@ -140,8 +140,8 @@ object DrawerLayoutConfig {
     const val DRAWER_ANIMATION_DURATION_MS = 180
     const val DRAWER_CLOSE_DURATION_MS = 160
     const val DRAWER_SCRIM_DURATION_MS = 180
-    val DrawerEasing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1.0f)
-    val ScrimEasing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1.0f)
+    val DrawerEasing = CubicBezierEasing(0.16f, 1.0f, 0.3f, 1.0f)
+    val ScrimEasing = CubicBezierEasing(0.16f, 1.0f, 0.3f, 1.0f)
 
     val DrawerScrimColor = Color(0xB8080208)
     val DrawerScrimAccentColor = Color(0x4DFF2FB3)
@@ -380,6 +380,10 @@ class DrawerWebViewController {
         if (lastSyncedActiveMenuId == menuId) return
         lastSyncedActiveMenuId = menuId
         evaluateJs("if(window.setActiveMenu){window.setActiveMenu(${JSONObject.quote(menuId)});}")
+    }
+
+    fun notifyDrawerOpened() {
+        evaluateJs("if(window.Drawer&&Drawer.playOpenAnim){Drawer.playOpenAnim();}")
     }
 
     fun syncTheme(modeId: String, forceReapply: Boolean = false) {
@@ -785,6 +789,12 @@ fun EdgeToEdgeDrawerHost(
     LaunchedEffect(allowPreload, isOpen) {
         if ((allowPreload || isOpen) && !hasMountedWebView) {
             hasMountedWebView = true
+        }
+    }
+
+    LaunchedEffect(isOpen, pageReady) {
+        if (isOpen && pageReady) {
+            drawerController.notifyDrawerOpened()
         }
     }
 

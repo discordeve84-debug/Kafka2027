@@ -563,7 +563,7 @@ button{touch-action:manipulation}
   --gl-bg-strong:linear-gradient(135deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 100%),rgba(22,7,20,.48);
   --gl-border:rgba(255,255,255,.26);
   --gl-rim:inset 0 1px 0 rgba(255,255,255,.30),0 10px 26px rgba(0,0,0,.20);
-  --gl-ease:cubic-bezier(.22,1,.36,1);
+  --gl-ease:cubic-bezier(0.16,1,0.3,1);
 }
 .card,.cari,.gbtn,.filters .jml,.intro{
   background:var(--gl-bg)!important;
@@ -584,8 +584,8 @@ button{touch-action:manipulation}
 }
 .card:active,.gbtn:active,.btn:active,.m:active{transform:scale(.972)!important}
 @keyframes glassFadeRise{
-  from{opacity:0;transform:translate3d(0,12px,0) scale(.978)}
-  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+  from{opacity:0;transform:translate3d(0,12px,0) scale(.96);filter:blur(4px)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0px)}
 }
 .cari,.filters,.intro{animation:glassFadeRise .4s var(--gl-ease) both}
 .filters{animation-delay:45ms}
