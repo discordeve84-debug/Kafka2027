@@ -345,4 +345,23 @@ object AppExitHelper {
             mainHandler.post(runClose)
         }
     }
+
+    fun finishForThemeApply(
+        context: Context,
+        activity: Activity? = null,
+        onBeforeExit: () -> Unit = {},
+    ) {
+        val runFinish = Runnable {
+            runCatching { onBeforeExit() }
+            val targetActivity = activity ?: context.findActivity()
+            if (targetActivity != null && !targetActivity.isFinishing && !targetActivity.isDestroyed) {
+                runCatching { targetActivity.finishAndRemoveTask() }
+            }
+        }
+        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) {
+            runFinish.run()
+        } else {
+            mainHandler.post(runFinish)
+        }
+    }
 }

@@ -111,7 +111,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 <style id="theme-bikini">
 html[data-theme="bikini"] #bg{background:linear-gradient(180deg,rgba(18,6,15,.58),rgba(18,6,15,.78) 40%,rgba(18,6,15,.88)),var(--img-bg-pengaturan) center/cover no-repeat}
 </style>
-</head><body><div id="bg"></div>
+<style id="ambient-603010">html:not(.tr):not([data-theme]) body,html:not(.tr)[data-theme="normal"] body{background-image:radial-gradient(circle at 12% 18%,rgba(255,95,184,.38),transparent 45%),radial-gradient(circle at 90% 55%,rgba(120,80,255,.32),transparent 48%),radial-gradient(circle at 30% 95%,rgba(40,170,255,.24),transparent 45%)!important;background-attachment:fixed!important}</style><style id="r603010">
+html:not(.tr),html:not(.tr) body{background-color:#12060f}
+.card:not(.active):not(.on),.item:not(.active):not(.on),.token,.recent,.cur,.horo,.input-shell,.msg,.tile,.sum>div,.chip:not(.active):not(.on),.pill:not(.active):not(.on),.inp,.io,.burger,.hbtn,.sifat:not(.active):not(.on),.seg:not(.active):not(.on){background-color:rgba(42,17,33,.58)!important;background-image:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.02))!important;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-color:rgba(255,255,255,.18)!important}
+.item.active,.chip.active,.chip.on,.seg.active,.seg.on,.sifat.active,.sifat.on{background:#ff5fb8!important;color:#1a0410!important;box-shadow:none!important}
+.item.active svg{stroke:#1a0410!important} .item svg{filter:none!important} .item.active::after{display:none}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.item,.token,.recent,.cur,.horo{background-color:#2a1121!important}}
+@media (prefers-reduced-transparency:reduce){.card:not(.active),.item:not(.active),.token,.recent,.cur,.horo{background-color:#2a1121!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style></head><body><div id="bg"></div>
 <div class="app">
  <div class="top"><button class="m" id="ham" aria-label="Buka menu"></button><h1>Pengaturan</h1></div>
 

@@ -179,12 +179,13 @@ fun SettingsScreen(
     var apiKeyVisible by remember { mutableStateOf(false) }
     var pendingRationaleMode by rememberSaveable { mutableStateOf<LocationMode?>(null) }
     var pendingLauncherMode by rememberSaveable { mutableStateOf<LocationMode?>(null) }
+    var showSkillDialog by rememberSaveable { mutableStateOf(false) }
 
     val appVersionName = remember(context) {
         BuildConfig.VERSION_NAME.takeIf { it.isNotBlank() } ?: runCatching {
             @Suppress("DEPRECATION")
             context.packageManager.getPackageInfo(context.packageName, 0).versionName
-        }.getOrNull().orEmpty().ifBlank { "4.8.7" }
+        }.getOrNull().orEmpty().ifBlank { "4.8.9" }
     }
 
     val locationPermissionLauncher = rememberLauncherForActivityResult(
@@ -476,7 +477,13 @@ fun SettingsScreen(
                     onOpenAppSettings = onOpenAppSettingsForLocation,
                 )
 
-                // 6. Empat tombol bulat (tinggi 48dp, jarak 10dp, jarak atas 18dp)
+                // 7. Kartu "Skill" (caveman, humanizer)
+                Spacer(modifier = Modifier.height(14.dp))
+                SettingsSkillCard(
+                    onOpenSkill = { showSkillDialog = true },
+                )
+
+                // 8. Tombol aksi (tinggi 48dp, jarak 10dp, jarak atas 18dp)
                 Spacer(modifier = Modifier.height(18.dp))
                 Column(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -575,6 +582,13 @@ fun SettingsScreen(
                 }
             }
         }
+    }
+
+    if (showSkillDialog) {
+        SkillWebViewDialog(
+            themeMode = settings.themeMode,
+            onDismiss = { showSkillDialog = false },
+        )
     }
 
     val appPalette = com.example.ui.theme.LocalAppPalette.current

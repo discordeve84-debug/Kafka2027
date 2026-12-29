@@ -58,6 +58,7 @@ class MenuAndroidJsBridge(
     private val onThemeSelected: (String) -> Unit = {},
     private val onGetTheme: () -> String = { ThemeStorage.MODE_NORMAL },
     private val onSetThemeAndExit: (String) -> Boolean = { false },
+    private val onApplyThemeAndClose: (String) -> Boolean = { false },
     private val onGetCustomThemesJson: () -> String = { "[]" },
     private val onGetActiveCustomThemeSlug: () -> String = { "" },
     private val onSaveLoadingHtml: (String, String, String) -> Boolean = { _, _, _ -> false },
@@ -154,6 +155,15 @@ class MenuAndroidJsBridge(
     @JavascriptInterface
     fun setThemeAndExit(mode: String?): Boolean =
         runCatching { onSetThemeAndExit(mode.orEmpty()) }.getOrDefault(false)
+
+    @JavascriptInterface
+    fun applyThemeAndClose(mode: String?): Boolean =
+        runCatching { onApplyThemeAndClose(mode.orEmpty()) }.getOrDefault(false)
+
+    @JavascriptInterface
+    fun closeApp() {
+        mainHandler.post { onExitAppCallback() }
+    }
 
     @JavascriptInterface
     fun getCustomThemesJson(): String =
@@ -593,6 +603,9 @@ class MenuWebViewController {
             }
             isPageReady = false
             loadedUrl = targetUrl
+            wv.setBackgroundColor(
+                if (targetUrl.contains("/theme.html")) Color.parseColor("#12060F") else Color.TRANSPARENT,
+            )
             wv.loadUrl(targetUrl)
         }
     }
@@ -618,6 +631,9 @@ class MenuWebViewController {
                 } else {
                     isPageReady = false
                     loadedUrl = targetUrl
+                    existing.setBackgroundColor(
+                        if (targetUrl.contains("/theme.html")) Color.parseColor("#12060F") else Color.TRANSPARENT,
+                    )
                     existing.loadUrl(targetUrl)
                 }
             }
@@ -631,6 +647,59 @@ class MenuWebViewController {
                 activity = hostActivityRef?.get() ?: context.findActivity(),
                 onBeforeExit = { previewAudioPlayer.stop() },
             )
+        }
+        val finishThemeApply: () -> Unit = {
+            AppExitHelper.finishForThemeApply(
+                context = appContext,
+                activity = hostActivityRef?.get() ?: context.findActivity(),
+                onBeforeExit = { previewAudioPlayer.stop() },
+            )
+        }
+        val commitThemeAndClose: (String) -> Boolean = { rawMode ->
+            if (CustomThemeStore.isCustomModeId(rawMode)) {
+                val slug = CustomThemeStore.extractCustomSlug(rawMode)
+                val packName = slug?.let { CustomThemeStore.getPackName(appContext, it) }
+                val ok = slug != null && packName != null && CustomThemeStore.setActiveSlug(appContext, slug)
+                val message = if (ok) {
+                    "Tema $packName disimpan"
+                } else {
+                    "Paket tema tidak ditemukan"
+                }
+                mainHandler.post {
+                    Toast.makeText(appContext, message, Toast.LENGTH_SHORT).show()
+                    if (ok) {
+                        onThemeSelectedAction(rawMode)
+                        finishThemeApply()
+                    }
+                }
+                ok
+            } else {
+                val result = synchronized(LoadingStorage.writeLock) {
+                    val requestedValid = ThemeStorage.isKnownModeId(rawMode)
+                    val candidateMode = com.example.data.settings.AppThemeMode.fromId(rawMode)
+                    val assetsOk = requestedValid && ThemeStorage.hasValidThemeAssets(appContext, candidateMode)
+                    val targetMode = if (assetsOk) candidateMode else com.example.data.settings.AppThemeMode.NORMAL
+                    val (savedId, committed) = ThemeStorage.setThemeCommitStrict(appContext, targetMode.id)
+                    if (!assetsOk) {
+                        Triple(savedId, false, "File tema tidak ditemukan, memakai tema Normal")
+                    } else if (!committed) {
+                        ThemeStorage.setThemeCommitStrict(appContext, ThemeStorage.MODE_NORMAL)
+                        Triple(ThemeStorage.MODE_NORMAL, false, "Gagal menyimpan tema, memakai tema Normal")
+                    } else {
+                        CustomThemeStore.clearActiveCustomTheme(appContext)
+                        Triple(savedId, true, "Tema ${candidateMode.label} disimpan")
+                    }
+                }
+                val (savedId, ok, message) = result
+                mainHandler.post {
+                    Toast.makeText(appContext, message, Toast.LENGTH_SHORT).show()
+                    if (ok) {
+                        onThemeSelectedAction(savedId)
+                        finishThemeApply()
+                    }
+                }
+                ok
+            }
         }
         val bridge = MenuAndroidJsBridge(
             onOpenDrawer = { onOpenDrawerAction() },
@@ -651,50 +720,8 @@ class MenuWebViewController {
             onGetTheme = { ThemeStorage.getTheme(appContext) },
             onGetCustomThemesJson = { CustomThemeStore.toThemeListJson(appContext) },
             onGetActiveCustomThemeSlug = { CustomThemeStore.getActiveSlug(appContext).orEmpty() },
-            onSetThemeAndExit = { rawMode ->
-                if (CustomThemeStore.isCustomModeId(rawMode)) {
-                    val slug = CustomThemeStore.extractCustomSlug(rawMode)
-                    val packName = slug?.let { CustomThemeStore.getPackName(appContext, it) }
-                    val ok = slug != null && packName != null && CustomThemeStore.setActiveSlug(appContext, slug)
-                    val message = if (ok) {
-                        "Tema $packName disimpan"
-                    } else {
-                        "Paket tema tidak ditemukan"
-                    }
-                    mainHandler.post {
-                        Toast.makeText(appContext, message, Toast.LENGTH_SHORT).show()
-                    }
-                    if (ok) {
-                        closeAppCleanly()
-                    }
-                    ok
-                } else {
-                    val result = synchronized(LoadingStorage.writeLock) {
-                        val requestedValid = ThemeStorage.isKnownModeId(rawMode)
-                        val candidateMode = com.example.data.settings.AppThemeMode.fromId(rawMode)
-                        val assetsOk = requestedValid && ThemeStorage.hasValidThemeAssets(appContext, candidateMode)
-                        val targetMode = if (assetsOk) candidateMode else com.example.data.settings.AppThemeMode.NORMAL
-                        val (savedId, committed) = ThemeStorage.setThemeCommitStrict(appContext, targetMode.id)
-                        if (!assetsOk) {
-                            Triple(savedId, false, "File tema tidak ditemukan, memakai tema Normal")
-                        } else if (!committed) {
-                            ThemeStorage.setThemeCommitStrict(appContext, ThemeStorage.MODE_NORMAL)
-                            Triple(ThemeStorage.MODE_NORMAL, false, "Gagal menyimpan tema, memakai tema Normal")
-                        } else {
-                            CustomThemeStore.clearActiveCustomTheme(appContext)
-                            Triple(savedId, true, "Tema ${candidateMode.label} disimpan")
-                        }
-                    }
-                    val (_, ok, message) = result
-                    mainHandler.post {
-                        Toast.makeText(appContext, message, Toast.LENGTH_SHORT).show()
-                    }
-                    if (ok) {
-                        closeAppCleanly()
-                    }
-                    ok
-                }
-            },
+            onSetThemeAndExit = commitThemeAndClose,
+            onApplyThemeAndClose = commitThemeAndClose,
             onSaveLoadingHtml = { id, nama, html ->
                 LoadingStorage.saveLoadingHtml(appContext, id, nama, html)
             },
@@ -730,7 +757,9 @@ class MenuWebViewController {
         }.also { videoPosterBitmap = it }
 
         val wv = WebView(context).apply {
-            setBackgroundColor(Color.TRANSPARENT)
+            setBackgroundColor(
+                if (targetUrl.contains("/theme.html")) Color.parseColor("#12060F") else Color.TRANSPARENT,
+            )
             isVerticalScrollBarEnabled = false
             isHorizontalScrollBarEnabled = false
             overScrollMode = View.OVER_SCROLL_NEVER
@@ -751,6 +780,7 @@ class MenuWebViewController {
                 useWideViewPort = MenuWebViewConfig.USE_WIDE_VIEW_PORT
                 loadWithOverviewMode = MenuWebViewConfig.LOAD_WITH_OVERVIEW_MODE
                 textZoom = MenuWebViewConfig.TEXT_ZOOM
+                cacheMode = android.webkit.WebSettings.LOAD_NO_CACHE
             }
 
             addJavascriptInterface(bridge, "Android")

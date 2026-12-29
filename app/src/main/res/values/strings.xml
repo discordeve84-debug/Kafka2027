@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">kafka</string>
+    <string name="app_name">KAFKA</string>
     <string name="home_title">KAFKA</string>
     <string name="app_subtitle">Asisten pribadi di HP Anda</string>
     <string name="status_connected">9Router terhubung</string>

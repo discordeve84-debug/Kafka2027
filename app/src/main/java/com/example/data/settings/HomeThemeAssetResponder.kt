@@ -180,8 +180,9 @@ object HomeThemeAssetResponder {
 
         if (slotName == SLOT_BG_HOME) {
             val mode = AppThemeMode.fromId(modeId)
-            val resId = ThemeStorage.wallpaperOrDefault(mode, R.drawable.drawer_bg)
+            val resId = ThemeStorage.wallpaperOrDefault(mode, R.drawable.latar_halaman)
             val mime = if (resId == R.drawable.latar_pengaturan_tanpa_gelap) "image/jpeg" else "image/webp"
+            headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
             if (isHead) {
                 return WebResourceResponse(mime, null, 200, "OK", headers, ByteArrayInputStream(ByteArray(0)))
             }

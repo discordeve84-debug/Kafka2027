@@ -47,6 +47,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.PaintingStyle
@@ -135,10 +137,14 @@ enum class DrawerDestination(val key: String, val label: String) {
 object DrawerLayoutConfig {
     const val DRAWER_WIDTH_FRACTION = 0.84f
     const val DRAWER_MAX_WIDTH_DP = 360f
-    const val DRAWER_ANIMATION_DURATION_MS = 280
-    val DrawerEasing = CubicBezierEasing(0.22f, 1.0f, 0.36f, 1.0f)
+    const val DRAWER_ANIMATION_DURATION_MS = 180
+    const val DRAWER_CLOSE_DURATION_MS = 160
+    const val DRAWER_SCRIM_DURATION_MS = 180
+    val DrawerEasing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1.0f)
+    val ScrimEasing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1.0f)
 
-    val DrawerScrimColor = Color.Black.copy(alpha = 0.60f)
+    val DrawerScrimColor = Color(0xB8080208)
+    val DrawerScrimAccentColor = Color(0x4DFF2FB3)
     val LoveButtonPink = Color(0xFFFF3FB8)
 
     fun computeDrawerWidthDp(screenWidthDp: Float): Float =
@@ -194,6 +200,7 @@ class DrawerAndroidJsBridge(
     private val onGetThemeCallback: () -> String = { ThemeStorage.MODE_NORMAL },
     private val onSetThemeAndExitCallback: (String) -> Boolean = { false },
     private val onQuotaCountdownElapsedCallback: () -> Unit = {},
+    private val onCloseAppCallback: () -> Unit = {},
 ) {
     private val mainHandler = Handler(Looper.getMainLooper())
 
@@ -226,6 +233,17 @@ class DrawerAndroidJsBridge(
         runCatching { onSetThemeAndExitCallback(mode.orEmpty()) }.getOrDefault(false)
 
     @JavascriptInterface
+    fun applyThemeAndClose(mode: String?): Boolean =
+        runCatching { onSetThemeAndExitCallback(mode.orEmpty()) }.getOrDefault(false)
+
+    @JavascriptInterface
+    fun closeApp() {
+        mainHandler.post {
+            onCloseAppCallback()
+        }
+    }
+
+    @JavascriptInterface
     fun onQuotaCountdownElapsed() {
         mainHandler.post {
             onQuotaCountdownElapsedCallback()
@@ -255,6 +273,7 @@ class DrawerWebViewController {
     var onQuotaCountdownElapsedAction: () -> Unit = {}
 
     fun setInteractive(interactive: Boolean) {
+        val wasInteractive = isInteractive
         isInteractive = interactive
         val wv = webView ?: return
         wv.isEnabled = interactive
@@ -264,6 +283,9 @@ class DrawerWebViewController {
             View.IMPORTANT_FOR_ACCESSIBILITY_YES
         } else {
             View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        }
+        if (!wasInteractive && interactive) {
+            wv.invalidate()
         }
     }
 
@@ -451,7 +473,7 @@ class DrawerWebViewController {
                         android.widget.Toast.makeText(appContext, message, android.widget.Toast.LENGTH_SHORT).show()
                         if (ok) {
                             onThemeSelectedAction(rawMode)
-                            com.example.data.settings.AppExitHelper.closeAppCleanly(
+                            com.example.data.settings.AppExitHelper.finishForThemeApply(
                                 context = appContext,
                                 activity = hostActivity ?: context.findActivity(),
                             )
@@ -481,7 +503,7 @@ class DrawerWebViewController {
                         lastSyncedThemeId = cleanMode
                         onThemeSelectedAction(cleanMode)
                         if (ok) {
-                            com.example.data.settings.AppExitHelper.closeAppCleanly(
+                            com.example.data.settings.AppExitHelper.finishForThemeApply(
                                 context = appContext,
                                 activity = hostActivity ?: context.findActivity(),
                             )
@@ -491,14 +513,20 @@ class DrawerWebViewController {
                 }
             },
             onQuotaCountdownElapsedCallback = { onQuotaCountdownElapsedAction() },
+            onCloseAppCallback = {
+                com.example.data.settings.AppExitHelper.closeAppCleanly(
+                    context = appContext,
+                    activity = hostActivity ?: context.findActivity(),
+                )
+            },
         )
         attachedBridge = bridge
 
         val wv = WebView(context).apply {
-            setBackgroundColor(AndroidColor.TRANSPARENT)
-            setLayerType(View.LAYER_TYPE_HARDWARE, null)
+            setBackgroundColor(AndroidColor.parseColor("#12060F"))
             isVerticalScrollBarEnabled = false
             isHorizontalScrollBarEnabled = false
+            isNestedScrollingEnabled = false
             overScrollMode = View.OVER_SCROLL_NEVER
             setInitialScale(MenuWebViewConfig.INITIAL_SCALE)
             setOnTouchListener { _, _ -> !isInteractive }
@@ -517,6 +545,7 @@ class DrawerWebViewController {
                 useWideViewPort = MenuWebViewConfig.USE_WIDE_VIEW_PORT
                 loadWithOverviewMode = MenuWebViewConfig.LOAD_WITH_OVERVIEW_MODE
                 textZoom = MenuWebViewConfig.TEXT_ZOOM
+                cacheMode = android.webkit.WebSettings.LOAD_NO_CACHE
             }
 
             addJavascriptInterface(bridge, "Android")
@@ -553,6 +582,7 @@ class DrawerWebViewController {
 
                 override fun onPageFinished(view: WebView?, url: String?) {
                     super.onPageFinished(view, url)
+                    view?.scrollTo(0, 0)
                     if (MenuWebViewConfig.isAllowedBridgeUrl(url)) {
                         isPageReady = true
                         flushPendingScripts()
@@ -804,20 +834,36 @@ fun EdgeToEdgeDrawerHost(
     }
     val drawerWidthPx = with(density) { drawerWidth.toPx() }
 
-    val durationMs = remember(context) {
-        AppMotion.durationMs(context, DrawerLayoutConfig.DRAWER_ANIMATION_DURATION_MS)
+    val drawerDurationMs = remember(context, isOpen) {
+        val base = if (isOpen) {
+            DrawerLayoutConfig.DRAWER_ANIMATION_DURATION_MS
+        } else {
+            DrawerLayoutConfig.DRAWER_CLOSE_DURATION_MS
+        }
+        AppMotion.durationMs(context, base)
+    }
+    val scrimDurationMs = remember(context) {
+        AppMotion.durationMs(context, DrawerLayoutConfig.DRAWER_SCRIM_DURATION_MS)
     }
     val drawerProgressState = animateFloatAsState(
         targetValue = if (isOpen) 1f else 0f,
         animationSpec = tween(
-            durationMillis = durationMs,
+            durationMillis = drawerDurationMs,
             easing = DrawerLayoutConfig.DrawerEasing,
         ),
         label = "drawer_progress",
     )
+    val scrimAlphaState = animateFloatAsState(
+        targetValue = if (isOpen) 1f else 0f,
+        animationSpec = tween(
+            durationMillis = scrimDurationMs,
+            easing = DrawerLayoutConfig.ScrimEasing,
+        ),
+        label = "drawer_scrim_alpha",
+    )
 
     val isDrawerBusy by remember {
-        derivedStateOf { isOpen || drawerProgressState.value > 0.001f }
+        derivedStateOf { isOpen || drawerProgressState.value > 0.001f || scrimAlphaState.value > 0.001f }
     }
     LaunchedEffect(isDrawerBusy) {
         drawerController.setInteractive(isDrawerBusy)
@@ -828,12 +874,18 @@ fun EdgeToEdgeDrawerHost(
         content()
 
         if (isDrawerBusy) {
-            // 60% dark scrim behind drawer; tapping anywhere outside closes drawer.
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .graphicsLayer { alpha = drawerProgressState.value }
-                    .background(DrawerLayoutConfig.DrawerScrimColor)
+                    .graphicsLayer { alpha = scrimAlphaState.value }
+                    .background(
+                        Brush.radialGradient(
+                            0f to DrawerLayoutConfig.DrawerScrimAccentColor,
+                            0.75f to DrawerLayoutConfig.DrawerScrimColor,
+                            center = Offset.Zero,
+                            radius = (drawerWidthPx * 2.2f).coerceAtLeast(1f),
+                        ),
+                    )
                     .pointerInput(isOpen) {
                         detectTapGestures {
                             if (isOpen) currentOnClose()

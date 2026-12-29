@@ -52,7 +52,7 @@ private fun palette(
     accentText = Color(accentText),
     bannerBg = Color(banner),
     border = Color(border),
-    glassBorder = Color(0x47FFFFFF),
+    glassBorder = Color(0x2EFFFFFF),
     textPrimary = Color(textPrimary),
     textMuted = Color(textMuted),
     inputBg = Color((bg and 0x00FFFFFFL) or 0xB8000000L),
@@ -60,14 +60,16 @@ private fun palette(
 )
 
 val DefaultThemePalette = palette(
-    bg = 0xFF140E14,
-    glass = 0x94241822,
-    accent = 0xFFD6246E,
-    accentBright = 0xFFFF5FC4,
-    accentDeep = 0xFF9E154E,
-    accentText = 0xFFF798C8,
-    banner = 0xFF5A1238,
-    border = 0xFF6B3657,
+    bg = 0xFF12060F,
+    glass = 0x942A1121,
+    accent = 0xFFFF5FB8,
+    accentBright = 0xFFFF5FB8,
+    accentDeep = 0xFFB82A7E,
+    accentText = 0xFFFF88CE,
+    banner = 0xFF2A1121,
+    border = 0x2EFFFFFF,
+    textPrimary = 0xFFFDEEF7,
+    textMuted = 0xFFD9BCCD,
 )
 
 fun AppThemeMode.colorPalette(): ThemeColorPalette = when (this) {

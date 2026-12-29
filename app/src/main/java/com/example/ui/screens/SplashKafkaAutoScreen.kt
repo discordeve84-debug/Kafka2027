@@ -1,13 +1,13 @@
 package com.example.ui.screens
 
 import android.annotation.SuppressLint
-import android.graphics.Color as AndroidColor
 import android.os.Handler
 import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -33,22 +33,26 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.delay
+import java.util.concurrent.atomic.AtomicBoolean
 
 object KafkaSplashConfig {
-    const val ASSET_URL = "file:///android_asset/splash/splash_kafka_auto.html"
+    const val ASSET_URL = "file:///android_asset/splash_kafka.html"
     const val BG_COLOR_INT = 0xFF0B0620.toInt()
     val BgColor = Color(0xFF0B0620)
-    const val FALLBACK_TIMEOUT_MS = 8_800L
+    const val FALLBACK_TIMEOUT_MS = 12_000L
 }
 
 private class SplashKafkaJsBridge(
+    private val completed: AtomicBoolean,
     private val onDone: () -> Unit,
 ) {
     private val mainHandler = Handler(Looper.getMainLooper())
 
     @JavascriptInterface
-    fun onSplashDone() {
-        mainHandler.post { onDone() }
+    fun splashSelesai() {
+        if (completed.compareAndSet(false, true)) {
+            mainHandler.post { onDone() }
+        }
     }
 }
 
@@ -62,7 +66,15 @@ fun SplashKafkaAutoScreen(
     val lifecycleOwner = LocalLifecycleOwner.current
     val latestOnFinished by rememberUpdatedState(onFinished)
 
-    var hasCompleted by remember { mutableStateOf(false) }
+    val completedFlag = remember { AtomicBoolean(false) }
+    var isDestroyed by remember { mutableStateOf(false) }
+    var timersPaused by remember { mutableStateOf(false) }
+
+    val finishOnce: () -> Unit = {
+        if (completedFlag.compareAndSet(false, true)) {
+            latestOnFinished()
+        }
+    }
 
     val webView = remember(context) {
         WebView(context).apply {
@@ -97,61 +109,70 @@ fun SplashKafkaAutoScreen(
                     val url = request?.url?.toString().orEmpty()
                     return url != KafkaSplashConfig.ASSET_URL
                 }
+
+                override fun onReceivedError(
+                    view: WebView?,
+                    request: WebResourceRequest?,
+                    error: WebResourceError?,
+                ) {
+                    if (request?.isForMainFrame == true) {
+                        finishOnce()
+                    }
+                }
             }
             addJavascriptInterface(
-                SplashKafkaJsBridge {
-                    if (!hasCompleted) {
-                        hasCompleted = true
-                        latestOnFinished()
-                    }
-                },
+                SplashKafkaJsBridge(
+                    completed = completedFlag,
+                    onDone = { latestOnFinished() },
+                ),
                 "Android",
             )
             loadUrl(KafkaSplashConfig.ASSET_URL)
         }
     }
 
-    val stopAudioAndComplete: () -> Unit = {
-        runCatching {
-            webView.evaluateJavascript("if (window.__stopSplashAudio) window.__stopSplashAudio();", null)
-        }
-        if (!hasCompleted) {
-            hasCompleted = true
-            latestOnFinished()
-        }
-    }
-
     // Back button must never bypass or reopen splash unexpectedly.
     BackHandler(enabled = true) { }
 
-    // Safety fallback timer in case WebView JS/audio stalls.
+    // Safety fallback timer (12s) in case HTML fails to call splashSelesai().
     LaunchedEffect(Unit) {
         delay(KafkaSplashConfig.FALLBACK_TIMEOUT_MS)
-        stopAudioAndComplete()
+        finishOnce()
     }
 
     DisposableEffect(webView, lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
-                Lifecycle.Event.ON_PAUSE -> {
-                    webView.onPause()
-                    if (!hasCompleted) {
-                        runCatching {
-                            webView.evaluateJavascript("if (window.__stopSplashAudio) window.__stopSplashAudio();", null)
+                Lifecycle.Event.ON_PAUSE,
+                Lifecycle.Event.ON_STOP,
+                -> {
+                    if (!isDestroyed) {
+                        webView.onPause()
+                        if (!timersPaused) {
+                            webView.pauseTimers()
+                            timersPaused = true
                         }
                     }
                 }
                 Lifecycle.Event.ON_RESUME -> {
-                    webView.onResume()
+                    if (!isDestroyed && !completedFlag.get()) {
+                        if (timersPaused) {
+                            webView.resumeTimers()
+                            timersPaused = false
+                        }
+                        webView.onResume()
+                    }
                 }
                 else -> Unit
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
+            isDestroyed = true
             lifecycleOwner.lifecycle.removeObserver(observer)
-            runCatching {
-                webView.evaluateJavascript("if (window.__stopSplashAudio) window.__stopSplashAudio();", null)
+            if (timersPaused) {
+                runCatching { webView.resumeTimers() }
+                timersPaused = false
             }
             runCatching { webView.removeJavascriptInterface("Android") }
             runCatching { webView.stopLoading() }

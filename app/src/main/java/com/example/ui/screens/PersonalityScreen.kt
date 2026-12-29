@@ -115,7 +115,7 @@ fun PersonalityScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFF0D040B)),
+            .background(Color(0xFF12060F)),
     ) {
         // Unified high-res background cached on IO thread with smooth Crossfade per theme
         Box(modifier = Modifier.fillMaxSize()) {
@@ -193,8 +193,8 @@ fun PersonalityScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(64.dp)
-                    .background(Color(0xE612060F))
-                    .border(BorderStroke(1.dp, Color(0xFF5A2D52)))
+                    .background(Color(0x942A1121))
+                    .border(BorderStroke(1.dp, Color(0x2EFFFFFF)))
                     .padding(horizontal = 14.dp),
             ) {
                 LoveMenuButton(
@@ -209,7 +209,7 @@ fun PersonalityScreen(
                     modifier = Modifier
                         .size(38.dp)
                         .clip(CircleShape)
-                        .border(1.5.dp, Color(0xFFFFB7E0), CircleShape),
+                        .border(1.5.dp, Color(0xFFFF5FB8), CircleShape),
                 )
 
                 Spacer(modifier = Modifier.width(10.dp))
@@ -221,22 +221,22 @@ fun PersonalityScreen(
                         fontWeight = FontWeight.Bold,
                         fontSize = 25.sp,
                     ),
-                    color = Color(0xFFFF8CC6),
+                    color = Color(0xFFFDEEF7),
                     modifier = Modifier.weight(1f),
                 )
 
                 if (activeTrait != PersonalityTrait.NORMAL) {
                     Surface(
                         shape = CircleShape,
-                        color = Color(0xD6220914),
-                        border = BorderStroke(1.dp, Color(0xFF6E2352)),
+                        color = Color(0x942A1121),
+                        border = BorderStroke(1.dp, Color(0x2EFFFFFF)),
                     ) {
                         Text(
                             text = "Aktif: ${activeTrait.displayName}",
                             style = TextStyle(
                                 fontSize = 11.5.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                color = Color(0xFFFFCFE6),
+                                color = Color(0xFFFDEEF7),
                             ),
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                         )
@@ -308,8 +308,8 @@ fun PersonalityScreen(
 
                 Surface(
                     shape = RoundedCornerShape(15.dp),
-                    color = Color(0xD61F0E1C),
-                    border = BorderStroke(1.dp, Color(0xFF6E2352)),
+                    color = Color(0x942A1121),
+                    border = BorderStroke(1.dp, Color(0x2EFFFFFF)),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Row(
@@ -345,8 +345,8 @@ fun PersonalityScreen(
 
                 Surface(
                     shape = RoundedCornerShape(20.dp),
-                    color = Color(0xD61F0E1C),
-                    border = BorderStroke(1.dp, Color(0xFF5A2D52)),
+                    color = Color(0x942A1121),
+                    border = BorderStroke(1.dp, Color(0x2EFFFFFF)),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("personality_preview_box"),
@@ -395,17 +395,12 @@ fun PersonalityScreen(
                 // Tombol "Pakai persona ini"
                 Surface(
                     shape = RoundedCornerShape(25.dp),
-                    color = Color.Transparent,
-                    border = BorderStroke(2.dp, Color(0xFFFFB7E0)),
+                    color = Color(0xFFFF5FB8),
+                    border = BorderStroke(1.dp, Color(0xFFFF5FB8)),
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(50.dp)
                         .clip(RoundedCornerShape(25.dp))
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(Color(0xFFFF5CAB), Color(0xFFB8127A)),
-                            ),
-                        )
                         .clickable(enabled = draftTrait != PersonalityTrait.NORMAL) {
                             onApplyPersonality(draftTrait, draftStyle)
                         }
@@ -416,14 +411,14 @@ fun PersonalityScreen(
                             Icon(
                                 imageVector = Icons.Rounded.Check,
                                 contentDescription = null,
-                                tint = Color.White,
+                                tint = Color(0xFF1A0410),
                                 modifier = Modifier.size(18.dp),
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = "Pakai persona ini",
                                 style = TextStyle(fontWeight = FontWeight.Bold, fontSize = 15.sp),
-                                color = Color.White,
+                                color = Color(0xFF1A0410),
                             )
                         }
                     }
@@ -479,7 +474,7 @@ private fun PersonalityGridCard(
         label = "personality_card_scale",
     )
     val borderColor by animateColorAsState(
-        targetValue = if (selected) Color(0xFFFF8FDC) else Color(0xFF5A2D52),
+        targetValue = if (selected) Color(0xFFFF5FB8) else Color(0x2EFFFFFF),
         animationSpec = AppMotion.tweenSpec(context, 180),
         label = "personality_card_border",
     )
@@ -496,18 +491,19 @@ private fun PersonalityGridCard(
             .then(
                 if (selected) {
                     Modifier
-                        .background(
-                            Brush.linearGradient(
-                                listOf(
-                                    Color(0x99781256), // rgba(120,18,86,.6)
-                                    Color(0xE6280820), // rgba(40,8,32,.9)
-                                ),
-                            ),
-                        )
+                        .background(Color(0xFFFF5FB8))
                         .border(1.5.dp, borderColor, cardShape)
                 } else {
                     Modifier
-                        .background(Color(0xD61F0E1C)) // rgba(31,14,28,.84)
+                        .background(Color(0x942A1121))
+                        .background(
+                            Brush.linearGradient(
+                                listOf(
+                                    Color(0x1AFFFFFF),
+                                    Color(0x05FFFFFF),
+                                ),
+                            ),
+                        )
                         .border(1.dp, borderColor, cardShape)
                 },
             )
@@ -547,7 +543,7 @@ private fun PersonalityGridCard(
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
                 ),
-                color = Color.White,
+                color = if (selected) Color(0xFF1A0410) else Color(0xFFFDEEF7),
             )
 
             Text(
@@ -556,7 +552,7 @@ private fun PersonalityGridCard(
                     fontSize = 11.5.sp,
                     lineHeight = 15.sp,
                 ),
-                color = Color(0xFFB895AA),
+                color = if (selected) Color(0xCC1A0410) else Color(0xFFD9BCCD),
             )
         }
 
@@ -574,12 +570,12 @@ private fun PersonalityGridCard(
                 modifier = Modifier
                     .size(22.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFFFF5CAB)),
+                    .background(Color(0xFF1A0410)),
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Check,
                     contentDescription = "Terpilih",
-                    tint = Color.White,
+                    tint = Color(0xFFFF5FB8),
                     modifier = Modifier.size(14.dp),
                 )
             }
@@ -602,12 +598,7 @@ private fun SpeechStyleSegmentButton(
             .clip(RoundedCornerShape(11.dp))
             .then(
                 if (selected) {
-                    Modifier
-                        .background(
-                            Brush.horizontalGradient(
-                                listOf(Color(0xFFF0519B), Color(0xFFB8127A)),
-                            ),
-                        )
+                    Modifier.background(Color(0xFFFF5FB8))
                 } else {
                     Modifier.background(Color.Transparent)
                 },
@@ -633,7 +624,7 @@ private fun SpeechStyleSegmentButton(
                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                     fontSize = 13.5.sp,
                 ),
-                color = if (selected) Color.White else Color(0xFFC3A6B8),
+                color = if (selected) Color(0xFF1A0410) else Color(0xFFD9BCCD),
                 textAlign = TextAlign.Center,
             )
         }

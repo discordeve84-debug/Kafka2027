@@ -518,7 +518,7 @@ fun AiSayaApp(viewModel: AiSayaViewModel = viewModel()) {
         val appPalette = LocalAppPalette.current
         EdgeToEdgeDrawerHost(
             isOpen = isDrawerOpen,
-            allowPreload = allowDeferredStartup,
+            allowPreload = !showIntroSplash || allowDeferredStartup,
             activeMenuId = activeDrawerMenuId,
             usedTokens = todayUsedTokens,
             roleplayUsedTokens = todayRoleplayUsedTokens,
