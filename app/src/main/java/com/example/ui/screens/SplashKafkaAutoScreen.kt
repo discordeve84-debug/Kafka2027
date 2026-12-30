@@ -36,10 +36,10 @@ import kotlinx.coroutines.delay
 import java.util.concurrent.atomic.AtomicBoolean
 
 object KafkaSplashConfig {
-    const val ASSET_URL = "file:///android_asset/splash_kafka.html"
-    const val BG_COLOR_INT = 0xFF0B0620.toInt()
-    val BgColor = Color(0xFF0B0620)
-    const val FALLBACK_TIMEOUT_MS = 12_000L
+    const val ASSET_URL = "file:///android_asset/splash-launch.html"
+    const val BG_COLOR_INT = 0xFF12040F.toInt()
+    val BgColor = Color(0xFF12040F)
+    const val FALLBACK_TIMEOUT_MS = 6_500L
 }
 
 private class SplashKafkaJsBridge(
@@ -49,7 +49,7 @@ private class SplashKafkaJsBridge(
     private val mainHandler = Handler(Looper.getMainLooper())
 
     @JavascriptInterface
-    fun splashSelesai() {
+    fun onSplashDone() {
         if (completed.compareAndSet(false, true)) {
             mainHandler.postAtFrontOfQueue { onDone() }
         }
@@ -147,6 +147,12 @@ fun SplashKafkaAutoScreen(
                 Lifecycle.Event.ON_STOP,
                 -> {
                     if (!isDestroyed) {
+                        runCatching {
+                            webView.evaluateJavascript(
+                                "var b=document.getElementById('bgm');if(b){b.pause();}",
+                                null,
+                            )
+                        }
                         webView.onPause()
                         if (!timersPaused) {
                             webView.pauseTimers()
@@ -173,6 +179,12 @@ fun SplashKafkaAutoScreen(
             if (timersPaused) {
                 runCatching { webView.resumeTimers() }
                 timersPaused = false
+            }
+            runCatching {
+                webView.evaluateJavascript(
+                    "var b=document.getElementById('bgm');if(b){b.pause();b.src='';}",
+                    null,
+                )
             }
             runCatching { webView.removeJavascriptInterface("Android") }
             runCatching { webView.stopLoading() }

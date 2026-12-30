@@ -109,7 +109,10 @@ object Routes {
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
+        val splashScreen = installSplashScreen()
+        splashScreen.setOnExitAnimationListener { splashViewProvider ->
+            splashViewProvider.remove()
+        }
         super.onCreate(savedInstanceState)
         lifecycle.addObserver(TermuxBridge(this))
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -251,10 +254,13 @@ fun AiSayaApp(viewModel: AiSayaViewModel = viewModel()) {
         }
     }
 
+    var lastAnimatedRoute by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(currentRoute, showIntroSplash) {
         if (showIntroSplash) return@LaunchedEffect
+        val prev = lastAnimatedRoute
+        lastAnimatedRoute = currentRoute
         when (currentRoute) {
-            Routes.HOME -> homeWebController.notifyMenuOpened()
+            Routes.HOME -> if (prev != null && prev != Routes.HOME) homeWebController.notifyMenuOpened()
             Routes.SECURITY -> securityWebController.notifyMenuOpened()
             Routes.THEME -> themeWebController.notifyMenuOpened()
             Routes.STATS -> statsWebController.notifyMenuOpened()
